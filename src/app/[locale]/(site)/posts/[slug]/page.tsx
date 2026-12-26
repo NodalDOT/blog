@@ -18,14 +18,14 @@ export async function generateMetadata({
     const article = await getPost(locale, slug);
     if (!article) return notFound();
 
-    const { title, subtitle, image } = article.post;
+    const { title, subtitle } = article.post;
 
     return createPageMetadata({
         title,
         description: subtitle || title,
         openGraphTitle: title,
         openGraphDescription: subtitle || title,
-        openGraphImage: image.src,
+        openGraphImage: `/${locale}/og/${slug}`,
         openGraphType: "article",
         path: `/${locale}/posts/${slug}`,
         locale,

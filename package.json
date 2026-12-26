@@ -20,6 +20,7 @@
         "type-check": "tsc --noEmit"
     },
     "dependencies": {
+        "@fontsource/montserrat": "^5.3.1",
         "@gsap/react": "^2.1.2",
         "@mdx-js/loader": "^3.1.1",
         "@mdx-js/react": "^3.1.1",
