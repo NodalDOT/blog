@@ -63,7 +63,17 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         const nextTheme = theme === "light" ? "dark" : "light";
         const nextStoredTheme = nextTheme === systemTheme ? null : nextTheme;
 
-        setStoredTheme(nextStoredTheme);
+        const update = () => {
+            applyTheme(nextTheme);
+            setStoredTheme(nextStoredTheme);
+        };
+        if (
+            document.startViewTransition &&
+            !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+            CSS.supports("selector(:active-view-transition-type(theme))")
+        ) {
+            document.startViewTransition({ types: ["theme"], update });
+        } else update();
 
         if (nextStoredTheme) {
             localStorage.setItem(STORAGE_KEY, nextStoredTheme);
