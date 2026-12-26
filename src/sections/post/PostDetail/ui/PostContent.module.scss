@@ -242,3 +242,41 @@
         border-radius: 2rem;
     }
 }
+
+@keyframes reading-progress {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+}
+
+@include tablet {
+    @supports (animation-timeline: view()) and (animation-range: contain) and
+        (view-timeline-name: --article) {
+        .post-content {
+            view-timeline-name: --article;
+            view-timeline-inset: var(--header-height) 0;
+
+            &::before {
+                pointer-events: none;
+                content: "";
+
+                position: fixed;
+                z-index: 30;
+                inset: 0 0 auto;
+                transform-origin: left;
+
+                height: 0.3rem;
+
+                background: var(--text-color);
+
+                animation: reading-progress auto linear both;
+                animation-timeline: --article;
+                animation-range: contain;
+            }
+        }
+    }
+}

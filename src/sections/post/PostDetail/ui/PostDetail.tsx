@@ -3,7 +3,6 @@ import type { Post } from "@/entities/post";
 import styles from "./PostDetail.module.scss";
 import contentStyles from "./PostContent.module.scss";
 import { classNames } from "@/shared/lib/classNames";
-import { PostScrollProgress } from "./PostScrollProgress";
 import { PostBackLink } from "./PostBackLink";
 import { PostDetailMedia } from "./PostDetailMedia";
 import { PostToc } from "./PostToc";
@@ -27,8 +26,6 @@ export const PostDetail: React.FC<PostDetailProps> = ({
 }) => {
     return (
         <article className={classNames(styles["post-detail"], "section")}>
-            <PostScrollProgress />
-
             <header className={styles["post-detail__hero"]}>
                 <div className={styles["post-detail__hero-meta"]}>
                     <PostBackLink label={backLabel} />

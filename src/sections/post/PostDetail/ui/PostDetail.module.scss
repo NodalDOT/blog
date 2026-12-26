@@ -9,40 +9,6 @@
         gap: 2.4rem;
     }
 
-    &__progress {
-        pointer-events: none;
-
-        position: fixed;
-        z-index: 30;
-        top: 0;
-        left: 0;
-
-        overflow: hidden;
-        display: none;
-
-        width: 100%;
-        height: 0.3rem;
-
-        @include tablet {
-            display: block;
-        }
-
-        &::after {
-            will-change: transform;
-            content: "";
-
-            position: absolute;
-            inset: 0;
-            transform: translate3d(
-                calc((clamp(0, var(--post-scroll-progress, 0), 1) - 1) * 100%),
-                0,
-                0
-            );
-
-            background: var(--text-color);
-        }
-    }
-
     &__hero {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
