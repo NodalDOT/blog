@@ -1,16 +1,15 @@
-"use client";
-
-import type { FC } from "react";
 import styles from "./MainHero.module.scss";
 import Button from "@/shared/ui/Button";
 import { classNames } from "@/shared/lib/classNames";
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import ScrollButton from "@/shared/ui/ScrollButton";
 import { Icon } from "@/shared/ui/Icon";
 import Eye from "./Eye";
-
-export const MainHero: FC = () => {
-    const t = useTranslations("HomePage.MainHero");
+export const MainHero = async ({ locale }: { locale?: string }) => {
+    const namespace = "HomePage.MainHero";
+    const t = locale
+        ? await getTranslations({ locale, namespace })
+        : await getTranslations(namespace);
 
     return (
         <section className={classNames(styles["main-hero"], "section")}>
