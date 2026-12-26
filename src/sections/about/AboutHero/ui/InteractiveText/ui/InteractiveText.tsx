@@ -2,7 +2,6 @@ import React, { type FC } from "react";
 import styles from "./InteractiveText.module.scss";
 import Button from "@/shared/ui/Button";
 import { useTranslations } from "next-intl";
-import { usePageTransitionActions } from "@/app/providers/transition";
 
 const FillWord = ({ children }: { children: React.ReactNode }) => (
     <span className={styles["interactive-text__fill-word"]}>{children}</span>
@@ -10,7 +9,6 @@ const FillWord = ({ children }: { children: React.ReactNode }) => (
 
 export const InteractiveText: FC = () => {
     const t = useTranslations("AboutPage.interactiveText");
-    const { startTransition } = usePageTransitionActions();
 
     return (
         <div className={styles["interactive-text"]}>
@@ -33,14 +31,7 @@ export const InteractiveText: FC = () => {
             </p>
 
             <div className={styles["interactive-text__actions"]}>
-                <Button
-                    as="a"
-                    href="/posts"
-                    onNavigate={(e) => {
-                        e.preventDefault();
-                        startTransition("/posts");
-                    }}
-                >
+                <Button as="a" href="/posts">
                     {t("button")}
                 </Button>
             </div>

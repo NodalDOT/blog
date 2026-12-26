@@ -6,7 +6,6 @@ import styles from "./PostCard.module.scss";
 import { Link } from "@/shared/i18n/navigation";
 
 import { classNames } from "@/shared/lib/classNames";
-import { usePageTransitionActions } from "@/app/providers/transition";
 
 export type ViewMode = "compact" | "image" | "video";
 
@@ -31,21 +30,13 @@ const PostCard: FC<PostCardProps> = ({
 
     ...otherProps
 }) => {
-    const { startTransition } = usePageTransitionActions();
     const imageSrc = image.thumbnailSrc?.trim() || image.src;
     const hasImage = imageSrc.trim().length > 0;
     const showVideo = viewMode === "video" && Boolean(videoUrl?.trim());
 
     return (
         <article data-id={id} className={classNames(styles["post-card"])} {...otherProps}>
-            <Link
-                href={`/posts/${id}`}
-                onNavigate={(event) => {
-                    event.preventDefault();
-                    startTransition(`/posts/${id}`);
-                }}
-                className={styles["post-card__link"]}
-            >
+            <Link href={`/posts/${id}`} className={styles["post-card__link"]}>
                 <h3 className={styles["post-card__title"]}>
                     <span className={styles["post-card__title-text"]}>{title}</span>
                 </h3>

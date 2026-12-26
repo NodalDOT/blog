@@ -5,7 +5,6 @@ import type { FC } from "react";
 import styles from "./MobileMenu.module.scss";
 import { Link, usePathname } from "@/shared/i18n/navigation";
 import Modal, { useModal } from "@/shared/ui/Modal";
-import { usePageTransitionActions } from "@/app/providers/transition";
 import { classNames } from "@/shared/lib/classNames";
 import { useTranslations } from "next-intl";
 
@@ -18,7 +17,6 @@ export const MobileMenu: FC<MobileMenuProps> = (props) => {
     const { links, ariaLabel } = props;
     const { open, toggleModal, closeModal } = useModal();
     const pathname = usePathname();
-    const { startTransition } = usePageTransitionActions();
     const t = useTranslations("MobileMenu");
 
     return (
@@ -53,11 +51,7 @@ export const MobileMenu: FC<MobileMenuProps> = (props) => {
                                     href={href}
                                     className={styles["mobile-menu__link"]}
                                     aria-current={pathname === href ? "page" : undefined}
-                                    onNavigate={(event) => {
-                                        event.preventDefault();
-                                        startTransition(href);
-                                        closeModal();
-                                    }}
+                                    onNavigate={closeModal}
                                 >
                                     <span
                                         className={styles["mobile-menu__number"]}

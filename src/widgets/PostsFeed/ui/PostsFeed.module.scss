@@ -156,7 +156,7 @@
         }
     }
 
-    &__results {
+    :global(:root:active-view-transition-type(posts-filter)) &__results {
         view-transition-name: posts-results;
     }
 

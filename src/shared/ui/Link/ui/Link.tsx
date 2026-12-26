@@ -7,21 +7,13 @@ interface LinkProps {
     href: string;
     label: string;
     isActive?: boolean;
-    onClick?: () => void;
 }
 
 const Link: React.FC<LinkProps> = (props) => {
-    const { href, label, isActive, onClick } = props;
-    const triggerNavigationCallback = (e: { preventDefault: () => void }) => {
-        if (!onClick) return;
-
-        e.preventDefault();
-        onClick();
-    };
+    const { href, label, isActive } = props;
     return (
         <LocaleLink
             href={href}
-            onNavigate={triggerNavigationCallback}
             aria-current={isActive ? "page" : undefined}
             className={classNames(styles["link"], isActive && styles["active"])}
         >

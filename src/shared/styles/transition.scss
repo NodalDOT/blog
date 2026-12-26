@@ -1,31 +1,57 @@
-::view-transition-old(root),
+::view-transition {
+    pointer-events: none;
+}
+
+::view-transition-group(root),
+::view-transition-group(page) {
+    animation: none;
+}
+
+::view-transition-old(root) {
+    display: none;
+}
+
 ::view-transition-new(root) {
     animation: none;
 }
 
-::view-transition-old(*) {
-    animation: card-out 200ms ease forwards;
+::view-transition-old(page),
+::view-transition-new(page) {
+    height: auto;
+    mix-blend-mode: normal;
+    animation: page-enter var(--motion-normal) var(--motion-ease) both;
 }
 
-::view-transition-new(*) {
-    animation: card-in 300ms ease forwards;
+::view-transition-old(page) {
+    animation-name: page-exit;
 }
 
-@keyframes card-out {
-    to {
-        transform: scale(0.9) translateY(1rem);
-        opacity: 0;
-    }
-}
-
-@keyframes card-in {
+@keyframes page-enter {
     from {
-        transform: scale(0.95) translateY(2rem);
-        opacity: 0;
+        transform: translateX(100vw);
+    }
+}
+
+@keyframes page-exit {
+    to {
+        transform: translateX(-100vw);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(page),
+    ::view-transition-old(page),
+    ::view-transition-new(page) {
+        animation: none;
     }
 
-    to {
-        transform: scale(1) translateY(0);
-        opacity: 1;
+    ::view-transition-old(page) {
+        display: none;
     }
+}
+
+:root {
+    --motion-fast: 180ms;
+    --motion-normal: 300ms;
+    --motion-ease: cubic-bezier(0.2, 0, 0, 1);
 }
