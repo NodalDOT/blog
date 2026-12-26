@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Post } from "@/entities/post";
 
 import styles from "./PostDetail.module.scss";
@@ -9,6 +10,9 @@ import { PostToc } from "./PostToc";
 
 interface PostDetailProps {
     post: Post;
+    locale: string;
+    related: Post[];
+    relatedLabel: string;
     content: React.ReactElement;
     backLabel: string;
     tocLabel: string;
@@ -18,6 +22,9 @@ interface PostDetailProps {
 
 export const PostDetail: React.FC<PostDetailProps> = ({
     post,
+    locale,
+    related,
+    relatedLabel,
     content,
     backLabel,
     tocLabel,
@@ -39,6 +46,14 @@ export const PostDetail: React.FC<PostDetailProps> = ({
                 <div className={styles["post-detail__hero-content"]}>
                     <h1 className={styles["post-detail__title"]}>{post.title}</h1>
 
+                    <div className={styles["post-detail__tags"]}>
+                        {post.tags.map((tag) => (
+                            <Link key={tag} href={`/${locale}/tags/${tag}`}>
+                                #{tag}
+                            </Link>
+                        ))}
+                    </div>
+
                     {post.subtitle && (
                         <p className={styles["post-detail__subtitle"]}>{post.subtitle}</p>
                     )}
@@ -51,6 +66,18 @@ export const PostDetail: React.FC<PostDetailProps> = ({
 
                 <div className={contentStyles["post-content"]} data-post-content>
                     {content}
+                    {related.length > 0 && (
+                        <aside>
+                            <h2>{relatedLabel}</h2>
+                            <ul>
+                                {related.map(({ id, title }) => (
+                                    <li key={id}>
+                                        <Link href={`/${locale}/posts/${id}`}>{title}</Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        </aside>
+                    )}
                 </div>
             </div>
         </article>

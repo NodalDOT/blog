@@ -1,4 +1,4 @@
-import { getPosts } from "./getPosts";
+import { getPosts, relatedPosts, tagsOf } from "./getPosts";
 import { getPost, getPostSlugs } from "./getPost";
 
 jest.mock("./getPost", () => ({
@@ -13,6 +13,7 @@ beforeEach(() => {
         Content: () => null,
         post: {
             id: slug,
+            tags: ["javascript"],
             title: "Post",
             subtitle: "Description",
             image: { src: "/post.jpg", alt: "Preview" },
@@ -39,4 +40,11 @@ it("returns an empty list when there are no published posts", async () => {
 
     expect(await getPosts("en")).toEqual([]);
     expect(getPost).not.toHaveBeenCalled();
+});
+
+it("lists unique tags and finds other posts with matching tags", async () => {
+    const posts = await getPosts("en");
+    const post = posts[0]!;
+    expect(tagsOf(posts)).toEqual(["javascript"]);
+    expect(relatedPosts(posts, post).map(({ id }) => id)).toEqual(["9"]);
 });

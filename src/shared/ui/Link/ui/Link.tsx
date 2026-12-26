@@ -7,6 +7,7 @@ interface LinkProps {
     href: string;
     label: string;
     isActive?: boolean;
+    current?: boolean;
 }
 
 const Link: React.FC<LinkProps> = (props) => {
@@ -14,7 +15,7 @@ const Link: React.FC<LinkProps> = (props) => {
     return (
         <LocaleLink
             href={href}
-            aria-current={isActive ? "page" : undefined}
+            aria-current={props.current ? "page" : undefined}
             className={classNames(styles["link"], isActive && styles["active"])}
         >
             {label}

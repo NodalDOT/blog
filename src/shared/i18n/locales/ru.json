@@ -86,7 +86,11 @@
     "PostCard": {
         "videoAria": "Видео-превью поста"
     },
+    "TagPosts": {
+        "title": "Статьи по теме «{tag}»"
+    },
     "PostDetail": {
+        "related": "Похожие статьи",
         "backToPosts": "Ко всем постам",
         "tocTitle": "На этой странице",
         "playVideo": "Воспроизвести видео",

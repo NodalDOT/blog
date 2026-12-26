@@ -1,3 +1,4 @@
+import { getPosts, relatedPosts } from "@/entities/post/api/getPosts";
 import type { Metadata } from "next";
 import type { Locale } from "@/shared/i18n/types";
 import { notFound } from "next/navigation";
@@ -109,6 +110,9 @@ export default async function PostPage({ params }: PostPageProps) {
                 key={`${locale}/${slug}`}
                 post={post}
                 content={<Content />}
+                locale={locale}
+                related={relatedPosts(await getPosts(locale), post)}
+                relatedLabel={t("related")}
                 backLabel={t("backToPosts")}
                 tocLabel={t("tocTitle")}
                 publishedLabel={t("published")}

@@ -1,0 +1,14 @@
+.tag-posts {
+    display: grid;
+    gap: 3.2rem;
+    padding-block: 4rem;
+
+    &__item {
+        max-width: 72ch;
+    }
+
+    &__description {
+        margin-top: 1rem;
+        line-height: 1.6;
+    }
+}

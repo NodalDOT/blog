@@ -1,5 +1,6 @@
 export interface Post {
     id: string;
+    tags: string[];
     title: string;
     subtitle: string;
     image: { src: string; alt: string; thumbnailSrc?: string };

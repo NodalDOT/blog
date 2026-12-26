@@ -86,7 +86,11 @@
     "PostCard": {
         "videoAria": "Video preview for post"
     },
+    "TagPosts": {
+        "title": "Posts about {tag}"
+    },
     "PostDetail": {
+        "related": "Related posts",
         "backToPosts": "Back to posts",
         "tocTitle": "On this page",
         "playVideo": "Play video",
