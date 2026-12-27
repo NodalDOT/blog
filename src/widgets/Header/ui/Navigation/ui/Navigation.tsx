@@ -14,12 +14,18 @@ interface NavigationProps {
 const NavigationComponent: FC<NavigationProps> = (props) => {
     const { links, ariaLabel } = props;
     const pathname = usePathname();
+    const active = pathname.startsWith("/posts/") ? "/posts" : pathname;
     return (
         <nav className={classNames(styles["navigation"])} aria-label={ariaLabel}>
             <ul className={classNames(styles["navigation__list"])}>
                 {links.map(({ href, label }) => (
                     <li key={href}>
-                        <Link href={href} label={label} isActive={pathname === href} />
+                        <Link
+                            href={href}
+                            label={label}
+                            isActive={active === href}
+                            current={pathname === href}
+                        />
                     </li>
                 ))}
             </ul>

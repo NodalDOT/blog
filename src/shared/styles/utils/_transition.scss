@@ -1,7 +1,12 @@
 @use "sass:list";
 @use "sass:meta";
 
-@mixin default-tr($properties: all, $duration: 0.3s, $timing-function: ease, $delay: 0s) {
+@mixin default-tr(
+    $properties: all,
+    $duration: var(--motion-normal),
+    $timing-function: var(--motion-ease),
+    $delay: 0s
+) {
     transition: $properties $duration $timing-function $delay;
 
     @if $properties == transform or

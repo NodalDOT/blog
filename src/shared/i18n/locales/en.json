@@ -86,6 +86,7 @@
     "PostCard": {
         "videoAria": "Video preview for post"
     },
+    "NavigationProgress": { "loading": "Loading…" },
     "PostDetail": {
         "backToPosts": "Back to posts",
         "tocTitle": "On this page",

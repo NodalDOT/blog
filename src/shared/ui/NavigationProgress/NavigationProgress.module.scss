@@ -1,0 +1,66 @@
+.progress {
+    pointer-events: none;
+
+    position: fixed;
+    z-index: 1100;
+    inset: 0 0 auto;
+
+    height: 3px;
+
+    background: var(--divider-color);
+
+    &::before {
+        content: "";
+
+        transform-origin: left;
+
+        display: block;
+
+        width: 100%;
+        height: 100%;
+
+        background: var(--text-color);
+
+        animation: advance 4s cubic-bezier(0.1, 0.7, 0.2, 1) both;
+    }
+
+    span {
+        position: absolute;
+        top: 1.2rem;
+        left: 50%;
+        transform: translateX(-50%);
+
+        padding: 0.6rem 1.2rem;
+        border-radius: 2rem;
+
+        font-size: 1.4rem;
+        color: var(--background-color);
+
+        background: var(--text-color);
+
+        animation: reveal var(--motion-fast) ease-out 450ms backwards;
+    }
+}
+
+@keyframes advance {
+    from {
+        transform: scaleX(0.12);
+    }
+
+    to {
+        transform: scaleX(0.95);
+    }
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .progress::before,
+    .progress span {
+        animation: none;
+    }
+}

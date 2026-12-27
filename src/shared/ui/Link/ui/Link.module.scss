@@ -22,19 +22,21 @@
 
         background-color: var(--text-color);
 
+        transition-duration: var(--motion-fast);
         transition-property: width;
     }
 
-    &:hover::after {
+    &:hover::after,
+    &:focus-visible::after {
         width: 100%;
     }
 
-    &.active {
+    &.active::after {
+        width: 100%;
+    }
+
+    &[aria-current="page"] {
         pointer-events: none;
         user-select: none;
-
-        &::after {
-            width: 100%;
-        }
     }
 }

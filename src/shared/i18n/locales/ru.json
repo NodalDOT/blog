@@ -86,6 +86,7 @@
     "PostCard": {
         "videoAria": "Видео-превью поста"
     },
+    "NavigationProgress": { "loading": "Загрузка…" },
     "PostDetail": {
         "backToPosts": "Ко всем постам",
         "tocTitle": "На этой странице",

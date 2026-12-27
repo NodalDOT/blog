@@ -1,3 +1,4 @@
+import { NavigationProgress } from "@/shared/ui/NavigationProgress";
 import type { ReactNode } from "react";
 import { PageTransition } from "./PageTransition";
 import { getTranslations } from "next-intl/server";
@@ -9,6 +10,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
 
     return (
         <>
+            <NavigationProgress />
             <a href="#main-content" className="skip-link">
                 {t("label")}
             </a>
