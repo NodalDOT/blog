@@ -51,7 +51,7 @@ function getStaticEntries(locale: SitemapEntry["locale"], posts: Post[]) {
 function getPostEntries(locale: SitemapEntry["locale"], posts: Post[]): SitemapEntry[] {
     return posts.map((post) => ({
         locale,
-        path: `/posts/${post.id}`,
+        path: `/posts/${post.slug}`,
         lastModified: formatLastModified(new Date(post.updated ?? post.date)),
     }));
 }

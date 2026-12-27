@@ -6,8 +6,10 @@ import { Icon } from "@/shared/ui/Icon";
 import { EMAIL } from "@/shared/config/urls";
 import { getTranslations } from "next-intl/server";
 
-export async function Footer() {
-    const t = await getTranslations("Footer");
+export async function Footer({ locale }: { locale?: string }) {
+    const t = locale
+        ? await getTranslations({ locale, namespace: "Footer" })
+        : await getTranslations("Footer");
 
     return (
         <footer className={styles["footer"]}>

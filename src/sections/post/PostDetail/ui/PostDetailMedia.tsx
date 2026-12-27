@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import Image from "next/image";
 import type { Post } from "@/entities/post";
 import { PostVideo } from "./PostVideo";
@@ -16,20 +17,22 @@ export const PostDetailMedia = ({ post }: { post: Post }) => {
                 <span className={styles["post-detail__hero-media-meta-label"]}>POST</span>
             </div>
 
-            <div className={styles["post-detail__hero-media-frame"]}>
-                <Image
-                    className={styles["post-detail__hero-media"]}
-                    src={image.src}
-                    alt={image.alt}
-                    width={1600}
-                    height={800}
-                    preload
-                    fetchPriority="high"
-                    sizes="(max-width: 785px) 90vw, (max-width: 1599px) calc(90vw - 21rem), 123rem"
-                />
+            <ViewTransition name={`cover-${post.slug}`} default="none" share="cover">
+                <div className={styles["post-detail__hero-media-frame"]}>
+                    <Image
+                        className={styles["post-detail__hero-media"]}
+                        src={image.src}
+                        alt={image.alt}
+                        width={1280}
+                        height={720}
+                        preload
 
-                {videoUrl && <PostVideo src={videoUrl} />}
-            </div>
+                        sizes="(max-width: 785px) 90vw, (max-width: 1599px) calc(90vw - 21rem), 123rem"
+                    />
+
+                    {videoUrl && <PostVideo src={videoUrl} />}
+                </div>
+            </ViewTransition>
 
             <div
                 className={styles["post-detail__hero-media-meta"]}

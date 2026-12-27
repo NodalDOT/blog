@@ -12,7 +12,7 @@ interface PostsPageProps {
 
 const PostsPage: FC<PostsPageProps> = async ({ params }) => {
     const { locale } = await params;
-    const posts = await getPosts(locale);
+    const posts = getPosts(locale);
     return <PostsFeed posts={posts} />;
 };
 
@@ -24,7 +24,7 @@ export async function generateMetadata({
     params: Promise<{ locale: Locale }>;
 }): Promise<Metadata> {
     const { locale } = await params;
-    const t = await getTranslations("Metadata.Posts");
+    const t = await getTranslations({ locale, namespace: "Metadata.Posts" });
     return createPageMetadata({
         title: t("title"),
         description: t("description"),

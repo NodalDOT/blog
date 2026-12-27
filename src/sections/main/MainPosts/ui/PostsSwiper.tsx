@@ -65,7 +65,7 @@ const PostsSwiper: FC<PostsSwiperProps> = (props) => {
                 return (
                     <SwiperSlide key={post.id} className={styles["swiper-slide"]}>
                         <PostCard
-                            id={post.id}
+                            slug={post.slug}
                             title={post.title}
                             subtitle={post.subtitle}
                             image={post.image}

@@ -28,6 +28,11 @@
         max-width: 74rem;
     }
 
+    > p {
+        max-inline-size: 72ch;
+        text-wrap: pretty;
+    }
+
     > * {
         min-width: 0;
         margin: 0;
@@ -51,7 +56,7 @@
         border-radius: 0.8rem;
 
         font-family: inherit;
-        text-wrap: wrap;
+        text-wrap: balance;
 
         transition-property: background-color, box-shadow;
     }
@@ -143,7 +148,7 @@
         border-left: 3px solid var(--text-color);
         border-radius: 0;
 
-        text-wrap: wrap;
+        text-wrap: balance;
 
         background: var(--hover-background-color);
 

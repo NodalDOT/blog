@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 
 export type IconName =
     | "chevron-down"
+    | "clock"
     | "search"
     | "languages"
     | "code-2"
@@ -21,6 +22,12 @@ export type IconName =
 
 export const ICON_PATHS: Record<IconName, ReactNode> = {
     "chevron-down": <path d="m6 9 6 6 6-6" />,
+    clock: (
+        <>
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 7v5l3.6 2.4" />
+        </>
+    ),
     search: (
         <>
             <path d="m21 21-4.34-4.34" />

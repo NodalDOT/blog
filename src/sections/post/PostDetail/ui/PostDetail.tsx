@@ -1,38 +1,45 @@
+import Link from "next/link";
 import type { Post } from "@/entities/post";
 
 import styles from "./PostDetail.module.scss";
 import contentStyles from "./PostContent.module.scss";
 import { classNames } from "@/shared/lib/classNames";
-import { PostBackLink } from "./PostBackLink";
+import { Icon } from "@/shared/ui/Icon";
+import { getTranslations } from "next-intl/server";
 import { PostDetailMedia } from "./PostDetailMedia";
 import { PostToc } from "./PostToc";
 
 interface PostDetailProps {
+    locale: string;
     post: Post;
-    content: React.ReactElement;
-    backLabel: string;
-    tocLabel: string;
-    publishedLabel: string;
-    publishedDate: string;
+    children: React.ReactNode;
 }
 
-export const PostDetail: React.FC<PostDetailProps> = ({
-    post,
-    content,
-    backLabel,
-    tocLabel,
-    publishedLabel,
-    publishedDate,
-}) => {
+export async function PostDetail({ locale, post, children }: PostDetailProps) {
+    const t = await getTranslations({ locale, namespace: "PostDetail" });
+    const publishedDate = new Intl.DateTimeFormat(locale, {
+        dateStyle: "long",
+        timeZone: "UTC",
+    }).format(new Date(post.date));
     return (
         <article className={classNames(styles["post-detail"], "section")}>
             <header className={styles["post-detail__hero"]}>
                 <div className={styles["post-detail__hero-meta"]}>
-                    <PostBackLink label={backLabel} />
+                    <Link href={`/${locale}/posts`} className={styles["post-detail__back-link"]}>
+                        <Icon name="arrow-left" className={styles["post-detail__back-icon"]} />
+                        {t("backToPosts")}
+                    </Link>
 
                     <p className={styles["post-detail__published"]}>
-                        <span>{publishedLabel}</span>
                         <time dateTime={post.date}>{publishedDate}</time>
+                        <time
+                            className={styles["post-detail__duration"]}
+                            dateTime={`PT${post.minutes}M`}
+                            aria-label={t("readingLabel", { minutes: post.minutes })}
+                        >
+                            <Icon name="clock" size={16} />
+                            {t("readingTime", { minutes: post.minutes })}
+                        </time>
                     </p>
                 </div>
 
@@ -47,12 +54,12 @@ export const PostDetail: React.FC<PostDetailProps> = ({
             </header>
 
             <div className={styles["post-detail__content-layout"]}>
-                <PostToc label={tocLabel} />
+                <PostToc label={t("tocTitle")} />
 
                 <div className={contentStyles["post-content"]} data-post-content>
-                    {content}
+                    {children}
                 </div>
             </div>
         </article>
     );
-};
+}

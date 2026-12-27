@@ -91,7 +91,8 @@
         "tocTitle": "On this page",
         "playVideo": "Play video",
         "videoDialogTitle": "Project video",
-        "published": "Published"
+        "readingTime": "{minutes} min",
+        "readingLabel": "Reading time {minutes} min"
     },
     "NotFound": {
         "heading": "Error 404",

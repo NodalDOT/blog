@@ -32,7 +32,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ loc
 
     const items = posts
         .map((post) => {
-            const postUrl = `${baseUrl}/${locale}/posts/${post.id}`;
+            const postUrl = `${baseUrl}/${locale}/posts/${post.slug}`;
 
             return `<item>
       <title>${escapeXml(post.title)}</title>

@@ -1,15 +1,15 @@
-export const metadata = {
-    title: "How Promises Work: Building a Promise Core in TypeScript",
-    subtitle:
-        "Build a minimal Promise implementation and see how executors, microtasks, chaining, and thenables fit together.",
-    date: "2026-11-20",
-    videoUrl: "/posts/videos/4.mp4",
-    image: {
-        src: "/posts/images/4-promise.webp",
-        thumbnailSrc: "/posts/images/4-promise-card.webp",
-        alt: "Promise example with console output in order: before, executor, after, 42",
-    },
-};
+---
+slug: promise-internals
+featured: true
+title: "How Promises Work: Building a Promise Core in TypeScript"
+subtitle: "Build a minimal Promise implementation and see how executors, microtasks, chaining, and thenables fit together."
+date: "2026-11-20"
+videoUrl: "/posts/videos/4.mp4"
+image:
+    src: "/posts/images/4-promise.webp"
+    thumbnailSrc: "/posts/images/4-promise-card.webp"
+    alt: "Promise example with console output in order: before, executor, after, 42"
+---
 
 I love digging through source code. I like it even more when something looks simple at first and turns out to have more going on. Take promises. You've probably heard the interview question "What is a Promise?" It's a way to represent an operation that will eventually succeed or fail. What could be so complicated about that?
 
@@ -64,6 +64,8 @@ The executor runs as part of creating the promise. The `then` handler runs later
 The executor can be a named function. The constructor passes it two functions, `resolve` and `reject`. You call `resolve` with a value or a thenable, and `reject` with a rejection reason. If the executor throws before calling either function, the promise is rejected with the thrown value.
 
 Calling `resolve` doesn't always fulfill the promise right away. If you pass it an object with a callable `then`, including a built-in promise, your promise follows that object's outcome. An object like this is called a **thenable**. Once either `resolve` or `reject` has been called, any later calls to that pair have no effect.
+
+To see intermediate values right next to the expressions that produced them, take a look at [how I built code-trace](/en/posts/javascript-code-trace).
 
 ## A look at the spec
 

@@ -4,8 +4,15 @@ import { getTranslations } from "next-intl/server";
 import Header from "@/widgets/Header";
 import Footer from "@/widgets/Footer";
 
-export default async function SiteLayout({ children }: { children: ReactNode }) {
-    const t = await getTranslations("SkipLink");
+export default async function SiteLayout({
+    children,
+    params,
+}: {
+    children: ReactNode;
+    params: Promise<{ locale: string }>;
+}) {
+    const { locale } = await params;
+    const t = await getTranslations({ locale, namespace: "SkipLink" });
 
     return (
         <>
@@ -19,7 +26,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
                         {children}
                     </main>
                 </PageTransition>
-                <Footer />
+                <Footer locale={locale} />
             </div>
         </>
     );

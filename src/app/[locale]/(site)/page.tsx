@@ -20,21 +20,23 @@ const MainPage: FC<MainPageProps> = async ({ params }) => {
 
     if (!hasLocale(routing.locales, locale)) notFound();
 
-    const posts = await getPosts(locale);
+    const posts = getPosts(locale);
     const profileUrl = `${BASE_SEO[locale].url}/${locale}`;
     const jsonLd = {
         "@context": "https://schema.org",
         "@graph": [
             {
                 "@type": "Person",
+                "@id": `${BASE_SEO[locale].url}/#person`,
                 name: "NodalDOT",
-                url: profileUrl,
+                url: `${profileUrl}/about`,
                 image: resolveAbsoluteAssetUrl(BASE_SEO[locale].url, BASE_SEO[locale].defaultImage),
                 sameAs: ["https://github.com/NodalDOT"],
                 jobTitle: "Frontend Developer",
             },
             {
                 "@type": "WebSite",
+                "@id": `${BASE_SEO[locale].url}/#website`,
                 name: BASE_SEO[locale].siteName,
                 url: profileUrl,
                 inLanguage: locale,
@@ -46,9 +48,11 @@ const MainPage: FC<MainPageProps> = async ({ params }) => {
         <>
             <script
                 type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+                dangerouslySetInnerHTML={{
+                    __html: JSON.stringify(jsonLd).replaceAll("<", "\\u003c"),
+                }}
             />
-            <MainHero />
+            <MainHero locale={locale} />
             <MainPosts posts={posts} />
         </>
     );
@@ -65,7 +69,7 @@ export async function generateMetadata({
 
     if (!hasLocale(routing.locales, locale)) notFound();
 
-    const t = await getTranslations("Metadata");
+    const t = await getTranslations({ locale, namespace: "Metadata" });
     return createPageMetadata({
         title: t("title"),
         description: t("description"),

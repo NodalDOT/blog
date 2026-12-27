@@ -1,12 +1,3 @@
-export interface Post {
-    id: string;
-    title: string;
-    subtitle: string;
-    image: { src: string; alt: string; thumbnailSrc?: string };
-    videoUrl: string;
-
-    date: string;
-    updated?: string;
-}
-
-export type PostMetadata = Omit<Post, "id">;
+import type { PostMetadata } from "../api/validate";
+export type { PostMetadata };
+export type Post = PostMetadata & { id: string; minutes: number };

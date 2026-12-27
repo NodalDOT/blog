@@ -20,7 +20,7 @@ const PostsGridComponent: FC<PostsGridProps> = ({ posts, viewMode }) => {
             {posts.map((post) => (
                 <PostCard
                     key={post.id}
-                    id={post.id}
+                    slug={post.slug}
                     title={post.title}
                     subtitle={post.subtitle}
                     image={post.image}
