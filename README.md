@@ -74,20 +74,23 @@ pnpm analyze
 ```text
 src/
   app/       app router, layouts, metadata, providers
-  widgets/   larger UI blocks
-  sections/  page sections
-  features/  interactive feature logic
-  entities/  domain data and models
+    _components/  components owned by a route or layout
+    _sections/    page sections local to a route
+  components/     reusable UI primitives
+  modules/        domain code shared across routes, including post data and cards
+  mdx/            MDX rendering and syntax highlighting
+  hooks/     reusable React hooks
   lib/       shared functions and libraries
   config/    app configuration
   i18n/      internationalization
   styles/    global styles
-  shared/    UI kit
 content/
   posts/     localized MDX posts
 public/
   assets/    icons, images, and static files
 ```
+
+Keep components, hooks, and styles next to their consumers. Move them to a common parent when multiple routes need them.
 
 ## Notes
 
