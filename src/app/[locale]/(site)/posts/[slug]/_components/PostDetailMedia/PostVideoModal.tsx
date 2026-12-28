@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
-import Button from "@/components/Button";
 import { Icon } from "@/components/Icon";
 import Modal from "@/components/Modal";
 import { useModal } from "@/hooks/useModal";
@@ -24,25 +23,25 @@ export const PostVideoModal = ({ src }: { src: string }) => {
 
     return (
         <>
-            <Button
-                iconOnly
+            <button
                 type="button"
                 aria-label={t("playVideo")}
-                className={styles["post-detail__play-button"]}
-
+                className={styles["play"]}
                 onClick={openModal}
             >
-                <Icon name="play" />
-            </Button>
+                <span>
+                    <Icon name="play" />
+                </span>
+            </button>
             <Modal
                 open={open}
                 onClose={closeModal}
                 title={t("videoDialogTitle")}
-                contentClassName={styles["post-detail__video-modal"]}
+                contentClassName={styles["dialog"]}
             >
                 <video
                     ref={videoRef}
-                    className={styles["post-detail__video"]}
+                    className={styles["video"]}
                     src={src}
                     preload="none"
                     controls
