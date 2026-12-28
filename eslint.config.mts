@@ -8,6 +8,13 @@ export default defineConfig([
     ...nextTs,
     {
         rules: {
+            "no-restricted-syntax": [
+                "error",
+                {
+                    selector: "MemberExpression[computed=false][object.name=/^(styles|.*Styles)$/]",
+                    message: 'example styles["block__element"].',
+                },
+            ],
             "@next/next/no-img-element": "warn",
             "@next/next/no-html-link-for-pages": "error",
         },

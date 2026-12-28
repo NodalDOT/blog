@@ -1,1 +1,1 @@
-export { MemoizedModal as default } from "./ui/Modal";
+export { default, type ModalProps } from "./Modal";

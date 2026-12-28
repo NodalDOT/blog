@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import style from "./Eye.module.scss";
+import styles from "./Eye.module.scss";
 
 const eyelashTypes = ["type-1", "type-2", "type-3"];
 
@@ -30,19 +30,19 @@ export default function Eye() {
     }, []);
 
     return (
-        <div className={style["eye"]} ref={containerRef}>
-            <div className={style["eye__wrapper"]}>
-                <div className={style["eye__lashes"]}>
+        <div className={styles["eye"]} ref={containerRef}>
+            <div className={styles["eye__wrapper"]}>
+                <div className={styles["eye__lashes"]}>
                     {eyelashTypes.map((type) => (
                         <div
                             key={type}
-                            className={`${style["eye__eyelash"]} ${style[`eye__eyelash--${type}`]}`}
+                            className={`${styles["eye__eyelash"]} ${styles[`eye__eyelash--${type}`]}`}
                         />
                     ))}
                 </div>
 
-                <div className={style["eye__sclera"]}>
-                    <div className={style["eye__pupil"]} />
+                <div className={styles["eye__sclera"]}>
+                    <div className={styles["eye__pupil"]} />
                 </div>
             </div>
         </div>

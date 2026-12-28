@@ -4,7 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { initGsap } from "@/shared/lib/gsap/init";
 import { createPupilMotion } from "@/shared/lib/pupilMotion";
 
-import style from "./Eye.module.scss";
+import styles from "./Eye.module.scss";
 
 const LINK_SELECTOR = "a[href], button";
 const FULL_LOOK_DISTANCE = 600;
@@ -24,8 +24,8 @@ const isOnScreen = (element: Element) => {
 };
 
 export function animateEye(container: HTMLDivElement) {
-    const pupil = container.querySelector<HTMLDivElement>(`.${style["eye__pupil"]}`);
-    const sclera = container.querySelector<HTMLDivElement>(`.${style["eye__sclera"]}`);
+    const pupil = container.querySelector<HTMLDivElement>(`.${styles["eye__pupil"]}`);
+    const sclera = container.querySelector<HTMLDivElement>(`.${styles["eye__sclera"]}`);
     if (!pupil || !sclera) return;
 
     initGsap();
@@ -33,7 +33,7 @@ export function animateEye(container: HTMLDivElement) {
 
     media.add("(prefers-reduced-motion: no-preference)", () => {
         const random = gsap.utils.random;
-        const focusedClass = style["eye--focused"] ?? "";
+        const focusedClass = styles["eye--focused"] ?? "";
         let target: Element | null = null;
 
         const motion = createPupilMotion({
@@ -79,7 +79,7 @@ export function animateEye(container: HTMLDivElement) {
             paused: true,
         });
 
-        const lashes = container.querySelector<HTMLElement>(`.${style["eye__lashes"]}`);
+        const lashes = container.querySelector<HTMLElement>(`.${styles["eye__lashes"]}`);
         let blinkCall: gsap.core.Tween | null = null;
         let doubleBlinkCall: gsap.core.Tween | null = null;
         const blinkAnimations = new Set<Animation>();
