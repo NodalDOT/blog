@@ -7,6 +7,15 @@
     animation: none;
 }
 
+::view-transition-old(route-loading) {
+    display: none;
+}
+
+::view-transition-new(route-loading),
+::view-transition-group(route-loading) {
+    animation: none;
+}
+
 ::view-transition-old(root) {
     display: none;
 }
@@ -24,17 +33,20 @@
 
 ::view-transition-old(page) {
     animation-name: page-exit;
+    animation-duration: var(--motion-fast);
 }
 
 @keyframes page-enter {
     from {
-        transform: translateX(100vw);
+        transform: translateY(12px);
+        opacity: 0;
     }
 }
 
 @keyframes page-exit {
     to {
-        transform: translateX(-100vw);
+        transform: translateY(-6px);
+        opacity: 0;
     }
 }
 
@@ -54,4 +66,120 @@
     --motion-fast: 180ms;
     --motion-normal: 300ms;
     --motion-ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+#route-loading {
+    pointer-events: none;
+
+    position: fixed;
+    z-index: 100;
+    bottom: calc(10vh + env(safe-area-inset-bottom));
+    left: 50%;
+    translate: -50% 0;
+
+    display: grid;
+    row-gap: 12px;
+    place-items: center;
+
+    width: max-content;
+    padding: 16px 24px;
+    border-radius: 20px;
+
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--background-color);
+
+    visibility: hidden;
+    opacity: 0;
+    background: var(--background-contrast-color);
+    outline: 2px solid var(--background-color);
+    box-shadow: 0 8px 32px rgb(0 0 0 / 25%);
+
+    view-transition-name: route-loading;
+
+    @media (prefers-reduced-motion: no-preference) {
+        transform: translateY(10px) scale(0.88);
+        transition:
+            opacity 260ms ease-in 140ms,
+            transform 260ms ease-in 140ms,
+            visibility 0s 400ms;
+
+        &[aria-hidden="false"] {
+            transform: none;
+            transition:
+                opacity var(--motion-fast),
+                transform var(--motion-fast) var(--motion-ease);
+        }
+
+        &::after,
+        > span > span {
+            animation: read-letter 1.6s ease-in-out infinite paused;
+        }
+
+        &::after {
+            animation-name: follow-letters;
+        }
+
+        &[aria-hidden="false"]::after,
+        &[aria-hidden="false"] > span > span {
+            animation-play-state: running;
+        }
+    }
+
+    > span {
+        display: flex;
+        grid-area: 2 / 1;
+        letter-spacing: 0.025em;
+    }
+
+    &[aria-hidden="false"] {
+        visibility: visible;
+        opacity: 1;
+    }
+
+    &::before,
+    &::after {
+        content: "";
+        grid-area: 1 / 1;
+        border-radius: 50%;
+    }
+
+    &::before {
+        width: 52px;
+        height: 36px;
+        background: var(--background-color);
+    }
+
+    &::after {
+        width: 23px;
+        height: 23px;
+        background: var(--background-contrast-color);
+    }
+}
+
+@keyframes follow-letters {
+    0%,
+    10%,
+    65%,
+    100% {
+        transform: translate(-11px, 3px);
+    }
+
+    43%,
+    50% {
+        transform: translate(11px, 3px);
+    }
+}
+
+@keyframes read-letter {
+    0%,
+    20%,
+    100% {
+        transform: translateY(0);
+    }
+
+    10% {
+        transform: translateY(-5px);
+    }
 }
