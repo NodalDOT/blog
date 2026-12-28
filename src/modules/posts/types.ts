@@ -8,5 +8,3 @@ export interface Post {
     date: string;
     updated?: string;
 }
-
-export type PostMetadata = Omit<Post, "id">;

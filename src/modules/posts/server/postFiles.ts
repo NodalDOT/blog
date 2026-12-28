@@ -1,15 +1,14 @@
 import { readdir, readFile } from "node:fs/promises";
-import JSON5 from "json5";
+import { parse } from "yaml";
 import { z } from "zod";
 import path from "node:path";
 import { cache } from "react";
 import type { MDXContent } from "mdx/types";
 import { LOCALES } from "../../../i18n/types";
-import type { Post, PostMetadata } from "../types";
+import type { Post } from "../types";
 
 interface PostModule {
     default: MDXContent;
-    metadata: PostMetadata;
 }
 
 export async function getPostSlugs(locale: string): Promise<string[]> {
@@ -39,15 +38,23 @@ const postMetadataSchema = z.object({
 export async function readPostMetadata(locale: string, slug: string): Promise<Post> {
     const filename = path.join(process.cwd(), "content/posts", locale, slug + ".mdx");
     const source = await readFile(filename, "utf8");
-    const literal = /^\s*export\s+const\s+metadata\s*=\s*(\{[\s\S]*?\})[ \t]*;[ \t]*$/m.exec(
+    const frontmatter = /^\uFEFF?---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/.exec(
         source
     )?.[1];
-    if (!literal) throw new Error("Missing metadata in " + filename);
+    if (!frontmatter) throw new Error("Missing YAML frontmatter in " + filename);
+
+    let data;
+    try {
+        data = postMetadataSchema.parse(parse(frontmatter));
+    } catch (cause) {
+        throw new Error("Invalid YAML frontmatter in " + filename, { cause });
+    }
+
     const {
         updated,
         image: { thumbnailSrc, ...image },
         ...metadata
-    } = postMetadataSchema.parse(JSON5.parse(literal));
+    } = data;
     return {
         ...metadata,
         image: { ...image, ...(thumbnailSrc ? { thumbnailSrc } : {}) },
@@ -58,10 +65,9 @@ export async function readPostMetadata(locale: string, slug: string): Promise<Po
 
 // Only load slugs returned by getPostSlugs for this locale.
 export const loadPost = cache(async (locale: string, slug: string) => {
-    const { default: Content, metadata }: PostModule = await import(
-        `../../../../content/posts/${locale}/${slug}.mdx`
-    );
-
-    const post: Post = { ...metadata, id: slug };
+    const [{ default: Content }, post] = await Promise.all([
+        import(`../../../../content/posts/${locale}/${slug}.mdx`) as Promise<PostModule>,
+        readPostMetadata(locale, slug),
+    ]);
     return { Content, post };
 });

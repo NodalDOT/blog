@@ -94,7 +94,7 @@ Keep components, hooks, and styles next to their consumers. Move them to a commo
 
 ## Notes
 
-- Content lives in `content/posts/{locale}`. Start each MDX file with `export const metadata = { ... };` using a JSON5-compatible object literal. The listing, RSS and sitemap parse this block without executing MDX. Rebuild after editing posts.
+- Content lives in `content/posts/{locale}`. Start each MDX file with YAML frontmatter between `---` lines. See `content/posts/en/1.mdx` for an example. Quote dates as `"YYYY-MM-DD"`. The article, listing, RSS and sitemap share the same Zod validation. Only article pages load the MDX body. Rebuild after editing posts.
 - Main SEO logic is defined in `src/app/[locale]/metadata.ts`.
 - Routing and locale handling are built around `next-intl`.
 - Most animations and interactive pieces were implemented manually for this project.
