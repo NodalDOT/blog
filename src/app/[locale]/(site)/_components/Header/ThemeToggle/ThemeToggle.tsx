@@ -1,28 +1,28 @@
 "use client";
 
-import React from "react";
-import { Icon } from "@/components/Icon";
 import { useTranslations } from "next-intl";
-import styles from "./ThemeToggle.module.scss";
+import { Icon } from "@/components/Icon";
 import { useTheme } from "@/app/providers/theme";
+import styles from "./ThemeToggle.module.scss";
 
-const ThemeToggleComponent: React.FC = () => {
-    const { toggleTheme } = useTheme();
-    const t = useTranslations();
+export function ThemeToggle() {
+    const { preference, toggleTheme } = useTheme();
+    const t = useTranslations("Theme");
 
     return (
-        <button type="button" onClick={toggleTheme} className={styles["theme-toggle"]}>
-            <span className={styles["theme-toggle__label-dark"]}>{t("Theme.switchTo.dark")}</span>
-            <span className={styles["theme-toggle__label-light"]}>{t("Theme.switchTo.light")}</span>
-            <span className={styles["theme-toggle__container"]}>
-                <span className={styles["theme-toggle__icons"]} aria-hidden>
-                    <Icon name="sun" size={18} className={styles["theme-toggle__icon"]} />
-                    <Icon name="moon" size={18} className={styles["theme-toggle__icon"]} />
-                </span>
-                <span className={styles["theme-toggle__thumb"]} aria-hidden />
-            </span>
-        </button>
+        <div role="group" aria-label={t("group")} className={styles["toggle"]}>
+            {(["light", "dark"] as const).map((theme) => (
+                <button
+                    key={theme}
+                    type="button"
+                    aria-label={t(theme)}
+                    aria-pressed={preference === theme}
+                    title={preference === theme ? t("reset") : t(theme)}
+                    onClick={(event) => toggleTheme(theme, event.currentTarget)}
+                >
+                    <Icon name={theme === "light" ? "sun" : "moon"} size={18} />
+                </button>
+            ))}
+        </div>
     );
-};
-
-export const ThemeToggle = React.memo(ThemeToggleComponent);
+}

@@ -1,97 +1,74 @@
 "use client";
 
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import React, { createContext, useContext, useSyncExternalStore } from "react";
+import { flushSync } from "react-dom";
 
 type Theme = "light" | "dark";
-type ThemePreference = Theme | "system";
 
-interface IThemeContextProps {
-    theme: Theme;
-    systemTheme: Theme;
-    preference: ThemePreference;
-    toggleTheme: () => void;
+interface ThemeContextValue {
+    preference: Theme | null;
+    toggleTheme: (theme: Theme, button: HTMLButtonElement) => void;
 }
 
-const STORAGE_KEY = "theme";
-const MEDIA_QUERY = "(prefers-color-scheme: dark)";
+const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
-const getSystemTheme = (): Theme => {
-    if (typeof window === "undefined") return "light";
-    return window.matchMedia(MEDIA_QUERY).matches ? "dark" : "light";
-};
+function subscribe(listener: () => void) {
+    window.addEventListener("themechange", listener);
+    return () => window.removeEventListener("themechange", listener);
+}
 
-const getStoredTheme = (): Theme | null => {
-    if (typeof window === "undefined") return null;
-
-    const stored = localStorage.getItem(STORAGE_KEY);
-    return stored === "light" || stored === "dark" ? stored : null;
-};
-
-const resolveTheme = (storedTheme: Theme | null, systemTheme: Theme): Theme =>
-    storedTheme ?? systemTheme;
-
-const applyTheme = (theme: Theme) => {
-    document.documentElement.setAttribute("data-theme", theme);
-};
-
-const ThemeContext = createContext<IThemeContextProps | undefined>(undefined);
+function readPreference(): Theme | null {
+    const stored = document.documentElement.dataset["theme"];
+    return stored === "dark" || stored === "light" ? stored : null;
+}
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-    const [systemTheme, setSystemTheme] = useState<Theme>(() => getSystemTheme());
-    const [storedTheme, setStoredTheme] = useState<Theme | null>(() => getStoredTheme());
+    const preference = useSyncExternalStore(subscribe, readPreference, () => null);
 
-    const theme = resolveTheme(storedTheme, systemTheme);
-    const preference: ThemePreference = storedTheme ?? "system";
+    function toggleTheme(theme: Theme, button: HTMLButtonElement) {
+        const root = document.documentElement;
+        const next = preference === theme ? null : theme;
+        const system = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 
-    useEffect(() => {
-        applyTheme(theme);
-    }, [theme]);
+        function update() {
+            if (next) root.dataset["theme"] = next;
+            else delete root.dataset["theme"];
+            window.dispatchEvent(new Event("themechange"));
+            try {
+                if (next) localStorage.setItem("theme", next);
+                else localStorage.removeItem("theme");
+            } catch {
+                // Storage may be disabled. Keep the selection for this page.
+            }
+        }
 
-    useEffect(() => {
-        const mediaQuery = window.matchMedia(MEDIA_QUERY);
-
-        const handleChange = (event: MediaQueryListEvent) => {
-            setSystemTheme(event.matches ? "dark" : "light");
-        };
-
-        mediaQuery.addEventListener("change", handleChange);
-
-        return () => mediaQuery.removeEventListener("change", handleChange);
-    }, []);
-
-    const toggleTheme = useCallback(() => {
-        const nextTheme = theme === "light" ? "dark" : "light";
-        const nextStoredTheme = nextTheme === systemTheme ? null : nextTheme;
-
-        const update = () => {
-            applyTheme(nextTheme);
-            setStoredTheme(nextStoredTheme);
-        };
         if (
-            document.startViewTransition &&
-            !matchMedia("(prefers-reduced-motion: reduce)").matches &&
-            CSS.supports("selector(:active-view-transition-type(theme))")
+            (preference ?? system) === (next ?? system) ||
+            !document.startViewTransition ||
+            matchMedia("(prefers-reduced-motion: reduce)").matches
         ) {
-            document.startViewTransition({ types: ["theme"], update });
-        } else update();
-
-        if (nextStoredTheme) {
-            localStorage.setItem(STORAGE_KEY, nextStoredTheme);
+            update();
             return;
         }
 
-        localStorage.removeItem(STORAGE_KEY);
-    }, [systemTheme, theme]);
+        const { left, top, width, height } = button.getBoundingClientRect();
+        root.style.setProperty("--theme-origin", `${left + width / 2}px ${top + height / 2}px`);
+        root.classList.add("theme-transition");
+        const transition = document.startViewTransition(() => flushSync(update));
+        transition.finished.finally(() => {
+            root.classList.remove("theme-transition");
+            root.style.removeProperty("--theme-origin");
+        });
+    }
 
-    const value = useMemo(
-        () => ({ theme, systemTheme, preference, toggleTheme }),
-        [preference, systemTheme, theme, toggleTheme]
+    return (
+        <ThemeContext.Provider value={{ preference, toggleTheme }}>
+            {children}
+        </ThemeContext.Provider>
     );
-
-    return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 };
 
-export const useTheme = (): IThemeContextProps => {
+export const useTheme = (): ThemeContextValue => {
     const ctx = useContext(ThemeContext);
     if (!ctx) throw new Error("useTheme must be used within ThemeProvider");
     return ctx;

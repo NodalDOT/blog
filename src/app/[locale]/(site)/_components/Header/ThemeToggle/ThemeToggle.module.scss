@@ -1,94 +1,40 @@
-@use "@/styles/utils/index" as *;
+.toggle {
+    display: inline-flex;
 
-@mixin dark-theme {
-    .theme-toggle__thumb {
-        left: calc(100% - var(--thumb-size) - var(--thumb-offset));
-    }
-
-    .theme-toggle__label-dark {
-        display: none;
-    }
-
-    .theme-toggle__label-light {
-        display: block;
-    }
-}
-
-.theme-toggle {
-    --toggle-width: 5.6rem;
-    --toggle-height: 2.8rem;
-    --thumb-size: 2.4rem;
-    --thumb-offset: 0.2rem;
-    --icon-size: 1.8rem;
-
-    cursor: pointer;
-
-    position: relative;
-
-    width: var(--toggle-width);
-    height: var(--toggle-height);
-    padding: 0;
-    border: 1px solid var(--text-color);
-    border-radius: 1.6rem;
+    padding: 2px;
+    border: 1px solid var(--divider-color);
+    border-radius: 2rem;
 
     background: var(--background-color);
 
-    @media (prefers-color-scheme: dark) {
-        :global(html:not([data-theme])) & {
-            @include dark-theme;
-        }
-    }
+    button {
+        cursor: pointer;
 
-    &__label-dark,
-    &__label-light {
-        @include visually-hidden;
-    }
+        display: grid;
+        place-items: center;
 
-    &__label-light {
-        display: none;
-    }
-
-    &__container {
-        position: relative;
-        display: inline-block;
-        width: 100%;
-        height: 100%;
-    }
-
-    &__icons {
-        position: absolute;
-        z-index: 1;
-        inset: 0;
-
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-
-        padding: 0 0.6rem;
-    }
-
-    &__icon {
-        flex-shrink: 0;
-        width: var(--icon-size);
-        height: var(--icon-size);
-        color: var(--text-color);
-    }
-
-    &__thumb {
-        position: absolute;
-        z-index: 2;
-        top: 50%;
-        left: var(--thumb-offset);
-        transform: translateY(-50%);
-
-        width: var(--thumb-size);
-        height: var(--thumb-size);
+        width: 2.8rem;
+        height: 2.8rem;
+        padding: 0;
+        border: 0;
         border-radius: 50%;
 
-        background-color: var(--background-contrast-color);
-    }
+        color: var(--text-color);
 
-    :global(html[data-theme="dark"]) & {
-        @include dark-theme;
+        background: transparent;
+
+        &:hover {
+            background: var(--hover-background-color);
+        }
+
+        &[aria-pressed="true"] {
+            color: var(--text-contrast-color);
+            background: var(--background-contrast-color);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--text-color);
+            outline-offset: 2px;
+        }
     }
 }

@@ -64,15 +64,10 @@
         "label": "Skip to main content"
     },
     "Theme": {
-        "toggle": "Toggle theme",
-        "switchTo": {
-            "light": "Switch to light theme",
-            "dark": "Switch to dark theme"
-        },
-        "backTo": {
-            "light": "Switch back to light theme (system default)",
-            "dark": "Switch back to dark theme (system default)"
-        }
+        "group": "Theme",
+        "light": "Light theme",
+        "dark": "Dark theme",
+        "reset": "Press again to use the system theme"
     },
     "Social": {
         "github": "GitHub",

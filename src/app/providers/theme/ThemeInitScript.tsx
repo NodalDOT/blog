@@ -8,12 +8,9 @@ const themeInitScript = `(() => {
     try {
         stored = localStorage.getItem("theme");
     } catch {}
-    const systemTheme = typeof window.matchMedia === "function"
-        && window.matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light";
-    const theme = stored === "light" || stored === "dark" ? stored : systemTheme;
-    document.documentElement.setAttribute("data-theme", theme);
+    if (stored === "light" || stored === "dark") {
+        document.documentElement.dataset.theme = stored;
+    }
 })();`;
 
 export function ThemeInitScript() {
