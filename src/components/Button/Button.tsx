@@ -46,6 +46,14 @@ export default function Button({
     );
 
     if ("href" in props) {
+        if (typeof props.href === "string" && props.href.startsWith("#")) {
+            return (
+                <a {...props} href={props.href} className={classes}>
+                    {content}
+                </a>
+            );
+        }
+
         return (
             <LocaleLink className={classes} {...props}>
                 {content}
