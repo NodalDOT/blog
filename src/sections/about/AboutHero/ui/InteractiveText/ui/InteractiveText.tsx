@@ -1,6 +1,6 @@
 import React, { type FC } from "react";
 import styles from "./InteractiveText.module.scss";
-import Button from "@/shared/ui/Button";
+import Button from "@/components/Button";
 import { useTranslations } from "next-intl";
 
 const FillWord = ({ children }: { children: React.ReactNode }) => (

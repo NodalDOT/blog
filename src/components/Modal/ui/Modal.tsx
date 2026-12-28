@@ -4,7 +4,7 @@ import React, { useEffect, useLayoutEffect, useId, type FC } from "react";
 import { createPortal } from "react-dom";
 import styles from "./Modal.module.scss";
 import { classNames } from "@/shared/lib/classNames";
-import { Icon } from "@/shared/ui/Icon";
+import { Icon } from "@/components/Icon";
 import { useTranslations } from "next-intl";
 interface ModalProps {
     open: boolean;

@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { useTranslations } from "next-intl";
-import { Icon } from "@/shared/ui/Icon";
+import { Icon } from "@/components/Icon";
 
 import { assertDefined } from "@/shared/lib/assert";
 import { classNames } from "@/shared/lib/classNames";

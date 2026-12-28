@@ -2,7 +2,7 @@
 
 import React, { useRef, useEffect, useCallback, type FC } from "react";
 import styles from "./Select.module.scss";
-import { Icon } from "@/shared/ui/Icon";
+import { Icon } from "@/components/Icon";
 import { classNames } from "@/shared/lib/classNames";
 import { useTranslations } from "next-intl";
 

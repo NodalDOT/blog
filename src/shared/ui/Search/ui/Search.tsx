@@ -3,7 +3,7 @@
 import React, { type FC } from "react";
 import { Input } from "@/shared/ui/Input";
 import styles from "./Search.module.scss";
-import { Icon } from "@/shared/ui/Icon";
+import { Icon } from "@/components/Icon";
 import { useTranslations } from "next-intl";
 import { classNames } from "@/shared/lib/classNames";
 

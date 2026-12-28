@@ -2,7 +2,7 @@
 
 import { memo, useState, type FC } from "react";
 
-import type { ViewMode } from "@/shared/ui/PostCard";
+import type { ViewMode } from "@/components/PostCard";
 import type { Post } from "@/entities/post";
 import styles from "./PostsFeed.module.scss";
 import { classNames } from "@/shared/lib/classNames";

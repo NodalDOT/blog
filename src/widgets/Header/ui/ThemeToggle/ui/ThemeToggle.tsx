@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Icon } from "@/shared/ui/Icon";
+import { Icon } from "@/components/Icon";
 import { useTranslations } from "next-intl";
 import styles from "./ThemeToggle.module.scss";
 import { useTheme } from "@/app/providers/theme";

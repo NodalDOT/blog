@@ -1,8 +1,8 @@
 import styles from "./Footer.module.scss";
-import ScrollButton from "@/shared/ui/ScrollButton";
-import Link from "@/shared/ui/Link";
-import Button from "@/shared/ui/Button";
-import { Icon } from "@/shared/ui/Icon";
+import ScrollButton from "@/components/ScrollButton";
+import Link from "@/components/Link";
+import Button from "@/components/Button";
+import { Icon } from "@/components/Icon";
 import { EMAIL } from "@/shared/config/urls";
 import { getTranslations } from "next-intl/server";
 

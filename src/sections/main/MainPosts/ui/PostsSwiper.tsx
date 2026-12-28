@@ -9,7 +9,7 @@ import "swiper/css";
 import "swiper/css/pagination";
 
 import styles from "./MainPosts.module.scss";
-import { PostCard } from "@/shared/ui/PostCard";
+import { PostCard } from "@/components/PostCard";
 import type { Post } from "@/entities/post";
 
 interface PostsSwiperProps {

@@ -1,7 +1,7 @@
 "use client";
 
 import { Link } from "@/shared/i18n/navigation";
-import { Icon } from "@/shared/ui/Icon";
+import { Icon } from "@/components/Icon";
 import styles from "./PostDetail.module.scss";
 
 interface PostBackLinkProps {

@@ -2,9 +2,10 @@
 
 import { useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
-import Button from "@/shared/ui/Button";
-import { Icon } from "@/shared/ui/Icon";
-import Modal, { useModal } from "@/shared/ui/Modal";
+import Button from "@/components/Button";
+import { Icon } from "@/components/Icon";
+import Modal from "@/components/Modal";
+import { useModal } from "@/hooks/useModal";
 import styles from "./PostDetailMedia.module.scss";
 
 export const PostVideo = ({ src }: { src: string }) => {

@@ -3,7 +3,7 @@
 import React, { type FC } from "react";
 import { usePathname } from "@/shared/i18n/navigation";
 import styles from "./Navigation.module.scss";
-import Link from "@/shared/ui/Link";
+import Link from "@/components/Link";
 import { classNames } from "@/shared/lib/classNames";
 
 interface NavigationProps {

@@ -2,8 +2,8 @@
 
 import { memo, type FC } from "react";
 import { useTranslations } from "next-intl";
-import type { ViewMode } from "@/shared/ui/PostCard";
-import { Icon, type IconName } from "@/shared/ui/Icon";
+import type { ViewMode } from "@/components/PostCard";
+import { Icon, type IconName } from "@/components/Icon";
 import styles from "./PostsFeed.module.scss";
 
 interface ViewModeSwitchProps {

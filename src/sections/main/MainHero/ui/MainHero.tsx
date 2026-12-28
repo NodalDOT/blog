@@ -1,9 +1,9 @@
 import styles from "./MainHero.module.scss";
-import Button from "@/shared/ui/Button";
+import Button from "@/components/Button";
 import { classNames } from "@/shared/lib/classNames";
 import { getTranslations } from "next-intl/server";
-import ScrollButton from "@/shared/ui/ScrollButton";
-import { Icon } from "@/shared/ui/Icon";
+import ScrollButton from "@/components/ScrollButton";
+import { Icon } from "@/components/Icon";
 import Eye from "./Eye";
 export const MainHero = async ({ locale }: { locale?: string }) => {
     const namespace = "HomePage.MainHero";

@@ -1,7 +1,7 @@
 "use client";
 
 import { type FC, type ReactElement, cloneElement, isValidElement } from "react";
-import type { ButtonAsButton, ButtonAsLink, ButtonProps } from "@/shared/ui/Button";
+import type { ButtonAsButton, ButtonAsLink, ButtonProps } from "@/components/Button";
 
 type ScrollButtonProps = {
     children: ReactElement<ButtonProps>;

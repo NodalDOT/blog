@@ -4,7 +4,7 @@ import { type FC } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/shared/i18n/navigation";
 import { routing } from "@/shared/i18n/routing";
-import { Icon } from "@/shared/ui/Icon";
+import { Icon } from "@/components/Icon";
 import styles from "./LanguageSwitcher.module.scss";
 import { classNames } from "@/shared/lib/classNames";
 

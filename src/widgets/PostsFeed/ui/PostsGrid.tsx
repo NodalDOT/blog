@@ -1,7 +1,7 @@
 "use client";
 
 import { memo, type FC } from "react";
-import { PostCard, type ViewMode } from "@/shared/ui/PostCard";
+import { PostCard, type ViewMode } from "@/components/PostCard";
 import type { Post } from "@/entities/post";
 import { classNames } from "@/shared/lib/classNames";
 import styles from "./PostsFeed.module.scss";
