@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
 import type { Post } from "@/entities/post";
-import { useDebounce } from "@/shared/hooks/useDebounce";
+import { useDebounce } from "@/hooks/useDebounce";
 
 interface UsePostsFilterProps {
     posts: Post[];
