@@ -15,6 +15,8 @@ export async function Posts() {
             {posts.length > 0 && (
                 <PostsSwiper
                     a11y={{
+                        prevSlideMessage: t("previousSlide"),
+                        nextSlideMessage: t("nextSlide"),
                         containerMessage: t("carouselLabel"),
                         slideLabelMessage: t("slideLabel", {
                             index: "{{index}}",

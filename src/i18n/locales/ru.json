@@ -10,6 +10,8 @@
             "title": "Посты",
             "carouselLabel": "Последние посты",
             "slideLabel": "Пост {index} из {slidesLength}",
+            "previousSlide": "Предыдущий слайд",
+            "nextSlide": "Следующий слайд",
             "paginationLabel": "Показать слайд {index}"
         }
     },

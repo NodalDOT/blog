@@ -10,6 +10,8 @@
             "title": "Posts",
             "carouselLabel": "Recent posts",
             "slideLabel": "Post {index} of {slidesLength}",
+            "previousSlide": "Previous slide",
+            "nextSlide": "Next slide",
             "paginationLabel": "Show slide {index}"
         }
     },

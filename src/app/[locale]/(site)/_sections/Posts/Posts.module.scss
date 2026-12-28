@@ -1,7 +1,6 @@
 @use "@/styles/utils/index" as *;
 
 .main-posts {
-    overflow: hidden;
     display: flex;
     flex-direction: column;
     gap: 3.2rem;
@@ -18,20 +17,71 @@
         text-align: center;
     }
 
-    &__slider {
-        overflow: visible !important;
-        display: flex !important;
+    &__carousel {
+        display: flex;
         flex-direction: column;
         gap: 1.6rem;
-
-        width: 100%;
 
         @include tablet {
             gap: 1.2rem;
         }
+    }
 
-        .swiper-slide {
-            height: auto;
+    &__track {
+        position: relative;
+    }
+
+    &__slider .swiper-slide {
+        height: auto;
+    }
+
+    &__control {
+        --control-size: 4.4rem;
+        --control-offset: max(calc(var(--control-size) / -2), calc(4px - 5vw));
+
+        cursor: pointer;
+
+        position: absolute;
+        z-index: 2;
+        top: 50%;
+        transform: translateY(-50%);
+
+        display: grid;
+        place-items: center;
+
+        width: var(--control-size);
+        height: var(--control-size);
+        padding: 0;
+        border: 1px solid var(--divider-color);
+        border-radius: 50%;
+
+        color: var(--text-color);
+
+        background: var(--background-color);
+
+        &:disabled {
+            cursor: default;
+            color: var(--text-2-color);
+        }
+
+        &:global(.swiper-button-lock) {
+            display: none;
+        }
+    }
+
+    &__slider:not(:global(.swiper-initialized)) ~ &__control {
+        display: none;
+    }
+
+    &__previous {
+        left: var(--control-offset);
+    }
+
+    &__next {
+        right: var(--control-offset);
+
+        svg {
+            transform: rotate(180deg);
         }
     }
 
