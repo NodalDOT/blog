@@ -1,6 +1,6 @@
 import { type FC } from "react";
 import styles from "./MainPosts.module.scss";
-import { classNames } from "@/shared/lib/classNames";
+import { classNames } from "@/lib/classNames";
 import { PostCard } from "@/components/PostCard";
 import { useTranslations } from "next-intl";
 import type { Post } from "@/entities/post";

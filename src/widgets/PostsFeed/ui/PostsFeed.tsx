@@ -5,7 +5,7 @@ import { memo, useState, type FC } from "react";
 import type { ViewMode } from "../model/types";
 import type { Post } from "@/entities/post";
 import styles from "./PostsFeed.module.scss";
-import { classNames } from "@/shared/lib/classNames";
+import { classNames } from "@/lib/classNames";
 import Search from "@/shared/ui/Search";
 import { usePostsFilter } from "@/features/posts/posts-filter";
 import { useTranslations } from "next-intl";

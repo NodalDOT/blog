@@ -1,8 +1,8 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-import { initGsap } from "@/shared/lib/gsap/init";
-import { createPupilMotion } from "@/shared/lib/pupilMotion";
+import { initGsap } from "@/lib/gsap/init";
+import { createPupilMotion } from "@/lib/pupilMotion";
 
 import styles from "./Eye.module.scss";
 

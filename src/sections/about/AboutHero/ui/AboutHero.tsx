@@ -2,7 +2,7 @@
 
 import type { FC } from "react";
 import styles from "./AboutHero.module.scss";
-import { classNames } from "@/shared/lib/classNames";
+import { classNames } from "@/lib/classNames";
 import InteractiveText from "./InteractiveText";
 import Workspace from "./Workspace";
 

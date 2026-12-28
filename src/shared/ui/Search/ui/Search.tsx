@@ -5,7 +5,7 @@ import { Input } from "@/shared/ui/Input";
 import styles from "./Search.module.scss";
 import { Icon } from "@/components/Icon";
 import { useTranslations } from "next-intl";
-import { classNames } from "@/shared/lib/classNames";
+import { classNames } from "@/lib/classNames";
 
 interface SearchProps {
     value: string;

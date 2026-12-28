@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect, useMemo } from "react";
 import styles from "./NotFound.module.scss";
 import Button from "@/components/Button";
-import { classNames } from "@/shared/lib/classNames";
+import { classNames } from "@/lib/classNames";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@/shared/i18n/navigation";
 

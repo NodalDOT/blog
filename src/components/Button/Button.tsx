@@ -1,6 +1,6 @@
 import type { ComponentPropsWithRef, ReactNode } from "react";
 import { Link as LocaleLink } from "@/shared/i18n/navigation";
-import { classNames } from "@/shared/lib/classNames";
+import { classNames } from "@/lib/classNames";
 import styles from "./Button.module.scss";
 
 type CommonProps = {

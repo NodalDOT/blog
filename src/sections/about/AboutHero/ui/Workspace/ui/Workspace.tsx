@@ -6,9 +6,9 @@ import { useGSAP } from "@gsap/react";
 import Prism from "prismjs";
 import { useTranslations } from "next-intl";
 
-import { assertDefined } from "@/shared/lib/assert";
-import { classNames } from "@/shared/lib/classNames";
-import { initGsap } from "@/shared/lib/gsap/init";
+import { assertDefined } from "@/lib/assert";
+import { classNames } from "@/lib/classNames";
+import { initGsap } from "@/lib/gsap/init";
 import styles from "./Workspace.module.scss";
 
 initGsap();

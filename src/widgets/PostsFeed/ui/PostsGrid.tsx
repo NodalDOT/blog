@@ -4,7 +4,7 @@ import { memo, type FC } from "react";
 import { PostCard } from "@/components/PostCard";
 import type { ViewMode } from "../model/types";
 import type { Post } from "@/entities/post";
-import { classNames } from "@/shared/lib/classNames";
+import { classNames } from "@/lib/classNames";
 import styles from "./PostsFeed.module.scss";
 
 interface PostsGridProps {

@@ -1,5 +1,5 @@
 import styles from "./MainHero.module.scss";
-import { classNames } from "@/shared/lib/classNames";
+import { classNames } from "@/lib/classNames";
 import { getTranslations } from "next-intl/server";
 import ScrollButton from "@/components/ScrollButton";
 import { Icon } from "@/components/Icon";

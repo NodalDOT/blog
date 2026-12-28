@@ -7,10 +7,10 @@ import { useGSAP } from "@gsap/react";
 import { useTranslations } from "next-intl";
 import { Icon } from "@/components/Icon";
 
-import { assertDefined } from "@/shared/lib/assert";
-import { classNames } from "@/shared/lib/classNames";
-import { debounce } from "@/shared/lib/debounce";
-import { initGsap } from "@/shared/lib/gsap/init";
+import { assertDefined } from "@/lib/assert";
+import { classNames } from "@/lib/classNames";
+import { debounce } from "@/lib/debounce";
+import { initGsap } from "@/lib/gsap/init";
 import styles from "./AboutPath.module.scss";
 
 initGsap();

@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import styles from "./Header.module.scss";
 
 import IconLink from "@/shared/ui/IconLink";
-import { throttle } from "@/shared/lib/throttle";
+import { throttle } from "@/lib/throttle";
 import { GITHUB_URL } from "@/shared/config/urls";
 import { getNavigationsLinks } from "../model/navigation";
 import ThemeToggle from "./ThemeToggle";

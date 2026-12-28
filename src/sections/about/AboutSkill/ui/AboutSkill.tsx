@@ -4,8 +4,8 @@ import { useEffect, useRef, useState, type FC } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { useTranslations } from "next-intl";
-import { classNames } from "@/shared/lib/classNames";
-import { createPupilMotion, type PupilMotion } from "@/shared/lib/pupilMotion";
+import { classNames } from "@/lib/classNames";
+import { createPupilMotion, type PupilMotion } from "@/lib/pupilMotion";
 import { SKILLS } from "../utils/skills";
 import styles from "./AboutSkill.module.scss";
 

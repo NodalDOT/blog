@@ -3,7 +3,7 @@
 import React, { type FC } from "react";
 import Image from "next/image";
 import styles from "./IconLink.module.scss";
-import { classNames } from "@/shared/lib/classNames";
+import { classNames } from "@/lib/classNames";
 
 interface IconLinkProps {
     href: string;

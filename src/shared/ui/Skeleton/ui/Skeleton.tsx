@@ -1,6 +1,6 @@
 import React from "react";
 import styles from "./Skeleton.module.scss";
-import { classNames } from "@/shared/lib/classNames";
+import { classNames } from "@/lib/classNames";
 
 interface SkeletonProps {
     className?: string;

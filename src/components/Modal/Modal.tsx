@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { useModalFocus } from "./useModalFocus";
 import { useScrollLock } from "./useScrollLock";
 import styles from "./Modal.module.scss";
-import { classNames } from "@/shared/lib/classNames";
+import { classNames } from "@/lib/classNames";
 import { Icon } from "@/components/Icon";
 import { useTranslations } from "next-intl";
 

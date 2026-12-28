@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { BASE_SEO, resolveAbsoluteAssetUrl } from "./seo";
 import type { Locale } from "@/shared/i18n/types";
 import { routing } from "@/shared/i18n/routing";
-import { assertDefined } from "@/shared/lib/assert";
+import { assertDefined } from "@/lib/assert";
 
 interface PageSEOParams {
     title: string;

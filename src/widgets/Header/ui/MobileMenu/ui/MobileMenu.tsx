@@ -6,7 +6,7 @@ import styles from "./MobileMenu.module.scss";
 import { Link, usePathname } from "@/shared/i18n/navigation";
 import Modal from "@/components/Modal";
 import { useModal } from "@/hooks/useModal";
-import { classNames } from "@/shared/lib/classNames";
+import { classNames } from "@/lib/classNames";
 import { useTranslations } from "next-intl";
 
 interface MobileMenuProps {

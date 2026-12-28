@@ -6,7 +6,7 @@ import PostDetail from "@/sections/post/PostDetail";
 import { createPageMetadata } from "@/app/[locale]/metadata";
 import { getTranslations } from "next-intl/server";
 import { BASE_SEO, resolveAbsoluteAssetUrl } from "@/app/[locale]/seo";
-import { assertDefined } from "@/shared/lib/assert";
+import { assertDefined } from "@/lib/assert";
 
 export async function generateMetadata({
     params,

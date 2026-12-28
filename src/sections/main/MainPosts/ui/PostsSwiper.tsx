@@ -10,7 +10,7 @@ import "swiper/css/pagination";
 
 import styles from "./MainPosts.module.scss";
 import Skeleton from "@/shared/ui/Skeleton";
-import { classNames } from "@/shared/lib/classNames";
+import { classNames } from "@/lib/classNames";
 
 export default function PostsSwiper({ children }: { children: ReactNode }) {
     const [isSwiperReady, setIsSwiperReady] = useState(false);

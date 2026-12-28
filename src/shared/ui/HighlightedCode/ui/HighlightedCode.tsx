@@ -1,5 +1,5 @@
 import type { ComponentProps, FC } from "react";
-import { classNames } from "@/shared/lib/classNames";
+import { classNames } from "@/lib/classNames";
 import { Prism } from "../lib/prism";
 import styles from "./HighlightedCode.module.scss";
 

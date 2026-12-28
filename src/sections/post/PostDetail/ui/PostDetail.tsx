@@ -2,7 +2,7 @@ import type { Post } from "@/entities/post";
 
 import styles from "./PostDetail.module.scss";
 import contentStyles from "./PostContent.module.scss";
-import { classNames } from "@/shared/lib/classNames";
+import { classNames } from "@/lib/classNames";
 import { PostBackLink } from "./PostBackLink";
 import { PostDetailMedia } from "./PostDetailMedia";
 import { PostToc } from "./PostToc";

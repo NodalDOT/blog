@@ -6,7 +6,7 @@ import { Link, usePathname } from "@/shared/i18n/navigation";
 import { routing } from "@/shared/i18n/routing";
 import { Icon } from "@/components/Icon";
 import styles from "./LanguageSwitcher.module.scss";
-import { classNames } from "@/shared/lib/classNames";
+import { classNames } from "@/lib/classNames";
 
 export const LanguageSwitcher: FC = () => {
     const pathname = usePathname();
