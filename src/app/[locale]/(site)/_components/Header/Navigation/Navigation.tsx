@@ -1,9 +1,8 @@
 "use client";
 
 import React, { type FC } from "react";
-import { usePathname } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import styles from "./Navigation.module.scss";
-import Link from "@/components/Link";
 import { classNames } from "@/lib/classNames";
 
 interface NavigationProps {
@@ -19,7 +18,13 @@ const NavigationComponent: FC<NavigationProps> = (props) => {
             <ul className={classNames(styles["navigation__list"])}>
                 {links.map(({ href, label }) => (
                     <li key={href}>
-                        <Link href={href} label={label} isActive={pathname === href} />
+                        <Link
+                            href={href}
+                            className={styles["navigation__link"]}
+                            aria-current={pathname === href ? "page" : undefined}
+                        >
+                            {label}
+                        </Link>
                     </li>
                 ))}
             </ul>

@@ -1,0 +1,25 @@
+@use "@/styles/utils/index" as *;
+
+@mixin navigation-underline($target: "") {
+    &#{$target}::after {
+        content: "";
+
+        position: absolute;
+        inset: auto 0 -3px;
+        transform-origin: right;
+        transform: scaleX(0);
+
+        height: 1px;
+
+        background: currentcolor;
+
+        @media (prefers-reduced-motion: no-preference) {
+            transition: transform 430ms $settle;
+        }
+    }
+
+    &:is([aria-current], :hover, :focus-visible)#{$target}::after {
+        transform-origin: left;
+        transform: scaleX(1);
+    }
+}

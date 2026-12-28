@@ -1,3 +1,6 @@
+@use "@/styles/utils/index" as *;
+@use "../navigation-link" as *;
+
 .navigation {
     justify-self: start;
 
@@ -9,9 +12,20 @@
         padding: 0;
 
         list-style: none;
+    }
 
-        li {
-            position: relative;
+    &__link {
+        @include typography(body-bold);
+        @include navigation-underline;
+
+        position: relative;
+        display: inline-block;
+        color: inherit;
+        text-decoration: none;
+
+        &[aria-current] {
+            pointer-events: none;
+            user-select: none;
         }
     }
 }

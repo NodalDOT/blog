@@ -1,4 +1,5 @@
 @use "@/styles/utils/index" as *;
+@use "../navigation-link" as *;
 
 .mobile-menu {
     display: none;
@@ -68,6 +69,7 @@
 
     &__link {
         @include default-tr($duration: 160ms);
+        @include navigation-underline(" .mobile-menu__label");
 
         display: flex;
         gap: 1.6rem;
@@ -102,12 +104,20 @@
         align-self: flex-start;
         padding-top: 0.4rem;
         font-variant-numeric: tabular-nums;
+
+        @media (prefers-reduced-motion: no-preference) {
+            transition: transform 620ms $spring;
+
+            .mobile-menu__link:is(:hover, :focus-visible) & {
+                transform: translate(-0.08em, -0.12em) rotate(-16deg) scale(1.12);
+            }
+        }
     }
 
     &__label {
         @include typography(navigation-label);
 
-        flex: 1;
+        position: relative;
         min-width: 0;
         overflow-wrap: anywhere;
     }
@@ -116,6 +126,7 @@
         flex-shrink: 0;
         width: 2.4rem;
         height: 2.4rem;
+        margin-inline-start: auto;
     }
 }
 
