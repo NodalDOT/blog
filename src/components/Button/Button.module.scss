@@ -49,7 +49,7 @@
         transition-property: background-color, width, height;
     }
 
-    &:hover {
+    &:not(:disabled):hover {
         color: var(--text-color);
     }
 
@@ -62,7 +62,7 @@
             background-color: var(--background-contrast-color);
         }
 
-        &:hover {
+        &:not(:disabled):hover {
             color: var(--text-contrast-color);
         }
     }
@@ -76,7 +76,7 @@
         }
     }
 
-    &:active::before {
+    &:not(:disabled):active::before {
         color: var(--active-text-color);
         background-color: var(--active-background-color);
     }
@@ -108,7 +108,7 @@
         }
     }
 
-    &:hover::before {
+    &:not(:disabled):hover::before {
         width: 200%;
         height: 200%;
     }
