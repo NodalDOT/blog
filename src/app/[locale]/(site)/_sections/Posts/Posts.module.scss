@@ -33,6 +33,9 @@
 
     &__slider .swiper-slide {
         height: auto;
+
+        // Keep card borders inside the clipping edge at fractional slide positions.
+        padding: 2px;
     }
 
     &__control {
