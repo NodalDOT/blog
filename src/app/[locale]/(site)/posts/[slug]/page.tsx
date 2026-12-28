@@ -9,6 +9,7 @@ import { createPageMetadata } from "@/app/[locale]/metadata";
 import { getTranslations } from "next-intl/server";
 
 import { getPostSlugs } from "@/modules/posts/server/postFiles";
+import { routing } from "@/i18n/routing";
 export async function generateStaticParams({ params }: { params: { locale: string } }) {
     return (await getPostSlugs(params.locale)).map((slug) => ({ slug }));
 }
@@ -18,6 +19,13 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
     const article = await getPost(locale, slug);
     if (!article) return notFound();
 
+    const availableLocales = (
+        await Promise.all(
+            routing.locales.map(async (lang) =>
+                (await getPostSlugs(lang)).includes(slug) ? [lang] : []
+            )
+        )
+    ).flat();
     const { title, subtitle, image } = article.post;
 
     return createPageMetadata({
@@ -27,6 +35,7 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
         openGraphDescription: subtitle || title,
         openGraphImage: image.src,
         openGraphType: "article",
+        availableLocales,
         path: `/${locale}${ROUTES.post(slug)}`,
         locale,
     });

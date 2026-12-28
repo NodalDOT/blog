@@ -5,9 +5,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { Locale } from "@/i18n/types";
 import { routing } from "@/i18n/routing";
-import { assertDefined } from "@/lib/assert";
 
 interface PageSEOParams {
+    availableLocales?: readonly Locale[];
     title: string;
     description: string;
     openGraphTitle?: string;
@@ -18,7 +18,8 @@ interface PageSEOParams {
     locale: Locale;
 }
 
-export async function createPageMetadata({
+export function createPageMetadata({
+    availableLocales = routing.locales,
     title,
     description,
     openGraphTitle,
@@ -27,7 +28,7 @@ export async function createPageMetadata({
     openGraphType = "website",
     path,
     locale,
-}: PageSEOParams): Promise<Metadata> {
+}: PageSEOParams): Metadata {
     const base = SEO[locale];
 
     if (!base) notFound();
@@ -36,26 +37,11 @@ export async function createPageMetadata({
     const ogDescription = openGraphDescription || description;
     const image = openGraphImage || SITE.defaultImage;
     const ogImageUrl = resolveAbsoluteAssetUrl(SITE.url, image);
-    const localizedAlternates = Object.keys(SEO).reduce<Record<string, string>>((acc, l) => {
-        const lang = l as keyof typeof SEO;
-        let localizedPath = path;
-        const currentPrefix = `/${locale}`;
-
-        if (path.startsWith(currentPrefix)) {
-            localizedPath = path.replace(new RegExp(`^/${locale}`), `/${lang}`);
-        } else {
-            localizedPath = `/${lang}${path.startsWith("/") ? path : `/${path}`}`;
-        }
-
-        acc[lang] = localizedPath;
-        return acc;
-    }, {});
-
-    localizedAlternates["x-default"] = assertDefined(
-        localizedAlternates[routing.defaultLocale],
-        "Default locale alternate is required"
-    );
-
+    const localizedAlternates: Record<string, string> = {};
+    for (const lang of availableLocales)
+        localizedAlternates[lang] = path.replace(`/${locale}`, `/${lang}`);
+    const fallback = localizedAlternates[routing.defaultLocale];
+    if (fallback) localizedAlternates["x-default"] = fallback;
     return {
         title,
         manifest: `/api/manifest?locale=${locale}`,
