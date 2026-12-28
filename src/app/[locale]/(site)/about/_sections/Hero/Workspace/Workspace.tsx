@@ -1,36 +1,18 @@
 "use client";
 
-import { useId, useRef, useState, type FC } from "react";
+import { useId, useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import Prism from "prismjs";
+
 import { useTranslations } from "next-intl";
 
-import { assertDefined } from "@/lib/assert";
 import { classNames } from "@/lib/classNames";
 import { initGsap } from "@/lib/gsap/init";
 import styles from "./Workspace.module.scss";
 
 initGsap();
 
-const SOURCE_CODE = [
-    "const developer = {",
-    "  name: 'NodalDOT',",
-    "  status: 'Coding',",
-    "  coffee: true",
-    "};",
-    "",
-    "async function deploy() {",
-    "  await developer.code();",
-    "  console.log('Production ready!');",
-    "}",
-    "",
-    "// Success!",
-];
-
-const FULL_SOURCE_CODE = SOURCE_CODE.join("\n");
-
-export const Workspace: FC = () => {
+export function Workspace({ source, highlighted }: { source: string; highlighted: string }) {
     const t = useTranslations("AboutPage.Workspace");
     const eyeClipId = useId();
     const [lightOn, setLightOn] = useState(false);
@@ -48,73 +30,39 @@ export const Workspace: FC = () => {
     const typeWriter = () => {
         if (!codeRef.current) return;
 
+        if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+        const code = codeRef.current;
+        code.innerHTML = highlighted;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        // Keep Prism's token spans and reveal only their text.
+        const walker = document.createTreeWalker(code, NodeFilter.SHOW_TEXT);
+        const tokens: { node: Node; text: string }[] = [];
+        while (walker.nextNode()) {
+            const node = walker.currentNode;
+            tokens.push({ node, text: node.textContent ?? "" });
+            node.textContent = "";
+        }
         let index = 0;
-
-        if (rafRef.current) {
-            cancelAnimationFrame(rafRef.current);
-        }
-
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-            rafRef.current = null;
-            codeRef.current.innerHTML = Prism.highlight(
-                FULL_SOURCE_CODE,
-                assertDefined(
-                    Prism.languages["javascript"],
-                    "Prism javascript grammar is required"
-                ),
-                "javascript"
-            );
-            return;
-        }
-
-        codeRef.current.innerHTML = "";
-
+        let length = 0;
         const addChar = () => {
-            if (!codeRef.current) return;
-
-            const currentText = FULL_SOURCE_CODE.slice(0, index + 1);
-
-            codeRef.current.innerHTML = Prism.highlight(
-                currentText,
-                assertDefined(
-                    Prism.languages["javascript"],
-                    "Prism javascript grammar is required"
-                ),
-                "javascript"
-            );
-
-            index++;
-
-            if (index < FULL_SOURCE_CODE.length) {
-                rafRef.current = requestAnimationFrame(addChar);
-            } else {
-                rafRef.current = null;
+            const token = tokens[index];
+            if (!token) return;
+            token.node.textContent = token.text.slice(0, ++length);
+            if (length >= token.text.length) {
+                index++;
+                length = 0;
             }
+            rafRef.current = index < tokens.length ? requestAnimationFrame(addChar) : null;
         };
-
         addChar();
     };
 
     const handleScreenClick = () => {
         typeWriter();
-
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-        if (lidRef.current) {
-            gsap.killTweensOf(lidRef.current);
-
-            gsap.fromTo(
-                lidRef.current,
-                { attr: { y: 0, height: 100 } },
-                {
-                    attr: { y: 100, height: 0 },
-                    duration: 0.3,
-                    ease: "power2.inOut",
-                    yoyo: true,
-                    repeat: 1,
-                }
-            );
-        }
+        blinkDelayRef.current?.kill();
+        blinkTweenRef.current?.duration(0.3).restart();
     };
 
     useGSAP(
@@ -132,28 +80,25 @@ export const Workspace: FC = () => {
 
                 if (!lidRef.current || !pupilRef.current) return;
 
-                const blinkCycle = () => {
-                    blinkTweenRef.current = gsap.fromTo(
-                        lidRef.current,
-                        { attr: { y: 0, height: 100 } },
-                        {
-                            attr: { y: 100, height: 0 },
-                            duration: 0.8,
-                            ease: "power2.inOut",
-                            yoyo: true,
-                            repeat: 1,
-                            onComplete: () => {
-                                blinkDelayRef.current = gsap.delayedCall(
-                                    gsap.utils.random(2, 4),
-                                    blinkCycle
-                                );
-                            },
-                        }
-                    );
-                };
-
-                blinkCycle();
-
+                blinkTweenRef.current = gsap.fromTo(
+                    lidRef.current,
+                    { attr: { y: 0, height: 100 } },
+                    {
+                        attr: { y: 100, height: 0 },
+                        duration: 0.8,
+                        ease: "power2.inOut",
+                        yoyo: true,
+                        repeat: 1,
+                        onComplete: () => {
+                            blinkDelayRef.current = gsap.delayedCall(
+                                gsap.utils.random(2, 4),
+                                () => {
+                                    blinkTweenRef.current?.duration(0.8).restart();
+                                }
+                            );
+                        },
+                    }
+                );
                 const movePupil = () => {
                     pupilTweenRef.current = gsap.to(pupilRef.current, {
                         x: gsap.utils.random(-10, 10),
@@ -167,12 +112,13 @@ export const Workspace: FC = () => {
                 movePupil();
 
                 return () => {
-                    if (rafRef.current) {
+                    if (rafRef.current !== null) {
                         cancelAnimationFrame(rafRef.current);
                     }
 
                     blinkTweenRef.current?.kill();
                     blinkDelayRef.current?.kill();
+                    blinkTweenRef.current = null;
                     pupilTweenRef.current?.kill();
                     gsap.killTweensOf(lidRef.current);
                     gsap.killTweensOf(pupilRef.current);
@@ -213,7 +159,7 @@ export const Workspace: FC = () => {
                         />
                         <div className={styles["workspace__code-container"]} aria-hidden="true">
                             <pre className={styles["workspace__code-sizer"]} aria-hidden="true">
-                                {FULL_SOURCE_CODE}
+                                {source}
                             </pre>
 
                             <pre className={styles["workspace__code-typed"]}>
@@ -265,6 +211,4 @@ export const Workspace: FC = () => {
             <div className={styles["workspace__desk"]} />
         </div>
     );
-};
-
-export default Workspace;
+}

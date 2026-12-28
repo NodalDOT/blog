@@ -5,7 +5,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
-import { HomeStructuredData } from "./HomeStructuredData";
+import { HomeStructuredData } from "./_components/HomeStructuredData";
 import { Hero } from "./_sections/Hero/Hero";
 import { Posts } from "./_sections/Posts/Posts";
 

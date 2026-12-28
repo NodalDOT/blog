@@ -1,46 +1,30 @@
 "use client";
 
-import { type FC, useRef } from "react";
+import { type ReactNode, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { useTranslations } from "next-intl";
-import { Icon } from "@/components/Icon";
 
 import { assertDefined } from "@/lib/assert";
 import { classNames } from "@/lib/classNames";
 import { debounce } from "@/lib/debounce";
 import { initGsap } from "@/lib/gsap/init";
-import styles from "./AboutPath.module.scss";
+import styles from "./Path.module.scss";
 
 initGsap();
 
-const ICON_MAP = {
-    nda_company: <Icon name="layers" size={64} />,
-    university: <Icon name="graduation-cap" size={64} />,
-    self_study: <Icon name="code-2" size={64} />,
-} as const;
-
-type PathItemKey = keyof typeof ICON_MAP;
-
-export const AboutPath: FC = () => {
-    const t = useTranslations("AboutPage.AboutPath");
-
+export function PathAnimation({ children }: { children: ReactNode }) {
     const containerRef = useRef<HTMLElement>(null);
-    const itemsRef = useRef<HTMLLIElement[]>([]);
-    const ballRef = useRef<HTMLDivElement>(null);
-    const progressRef = useRef<HTMLDivElement>(null);
-
-    const itemKeys: PathItemKey[] = ["nda_company", "university", "self_study"];
-
     useGSAP(
         () => {
             const media = gsap.matchMedia();
 
             media.add("(prefers-reduced-motion: no-preference)", () => {
-                const items = itemsRef.current;
-                const ball = ballRef.current;
-                const progress = progressRef.current;
+                const root = containerRef.current;
+                if (!root) return;
+                const items = root.querySelectorAll<HTMLLIElement>("[data-path-item]");
+                const ball = root.querySelector<HTMLElement>("[data-path-ball]");
+                const progress = root.querySelector<HTMLElement>("[data-path-progress]");
 
                 if (!items.length || !ball || !progress) return;
 
@@ -146,51 +130,7 @@ export const AboutPath: FC = () => {
 
     return (
         <section ref={containerRef} className={classNames(styles["about-path"], "section")}>
-            <h2 className={styles["about-path__title"]}>{t("title")}</h2>
-
-            <div className={styles["about-path__list-wrapper"]}>
-                <div ref={progressRef} className={styles["about-path__progress"]} />
-
-                <div ref={ballRef} className={styles["about-path__ball"]} />
-
-                <ol className={styles["about-path__list"]}>
-                    {itemKeys.map((key, i) => {
-                        return (
-                            <li
-                                key={key}
-                                ref={(el) => {
-                                    if (el) itemsRef.current[i] = el;
-                                }}
-                                className={styles["about-path__item"]}
-                            >
-                                <div className={styles["about-path__card"]}>
-                                    <div className={styles["about-path__after"]}>
-                                        <h3>{t(`items.${key}.title`)}</h3>
-
-                                        <span className={styles["about-path__date"]}>
-                                            {t(`items.${key}.date`)}
-                                        </span>
-
-                                        <span className={styles["about-path__place"]}>
-                                            {t(`items.${key}.place`)}
-                                        </span>
-
-                                        <p className={styles["about-path__description"]}>
-                                            {t(`items.${key}.description`)}
-                                        </p>
-                                    </div>
-
-                                    <div className={styles["about-path__before"]}>
-                                        {ICON_MAP[key]}
-                                    </div>
-                                </div>
-                            </li>
-                        );
-                    })}
-                </ol>
-            </div>
+            {children}
         </section>
     );
-};
-
-export default AboutPath;
+}

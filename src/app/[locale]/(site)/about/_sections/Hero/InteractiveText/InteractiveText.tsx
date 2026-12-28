@@ -1,14 +1,14 @@
 import { ROUTES } from "@/config/routes";
-import React, { type FC } from "react";
+import type { ReactNode } from "react";
 import styles from "./InteractiveText.module.scss";
 import Button from "@/components/Button";
 import { useTranslations } from "next-intl";
 
-const FillWord = ({ children }: { children: React.ReactNode }) => (
+const FillWord = ({ children }: { children: ReactNode }) => (
     <span className={styles["interactive-text__fill-word"]}>{children}</span>
 );
 
-export const InteractiveText: FC = () => {
+export function InteractiveText() {
     const t = useTranslations("AboutPage.interactiveText");
 
     return (
@@ -36,6 +36,4 @@ export const InteractiveText: FC = () => {
             </div>
         </div>
     );
-};
-
-export default InteractiveText;
+}

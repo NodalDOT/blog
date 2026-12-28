@@ -24,11 +24,11 @@
             "paragraph2": "In code, I value <types>strict typing</types>, clean <architecture>architecture</architecture>, and <pixel>pixel-perfect</pixel> layout. I believe details matter.",
             "button": "View posts"
         },
-        "AboutSkill": {
+        "Skills": {
             "title": "My skills",
             "hint": "Hover a skill"
         },
-        "AboutPath": {
+        "Path": {
             "title": "My Journey",
             "items": {
                 "nda_company": {

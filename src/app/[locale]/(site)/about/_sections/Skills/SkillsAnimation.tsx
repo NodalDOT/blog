@@ -1,19 +1,26 @@
 "use client";
 
-import { useEffect, useRef, useState, type FC } from "react";
-import Image from "next/image";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+
 import gsap from "gsap";
-import { useTranslations } from "next-intl";
+
 import { classNames } from "@/lib/classNames";
 import { createPupilMotion, type PupilMotion } from "@/lib/pupilMotion";
-import { SKILLS } from "../utils/skills";
-import styles from "./AboutSkill.module.scss";
+
+import styles from "./Skills.module.scss";
 
 const FULL_LOOK_DISTANCE = 320;
 const SQUINT_RATIO = 0.88;
 
-export const AboutSkill: FC = () => {
-    const t = useTranslations("AboutPage.AboutSkill");
+export function SkillsAnimation({
+    title,
+    hint,
+    children,
+}: {
+    title: string;
+    hint: string;
+    children: ReactNode;
+}) {
     const sectionRef = useRef<HTMLElement>(null);
     const scleraRef = useRef<HTMLDivElement>(null);
     const pupilRef = useRef<HTMLDivElement>(null);
@@ -72,7 +79,21 @@ export const AboutSkill: FC = () => {
         motionRef.current?.refit();
     }, [activeSkill]);
 
-    const handleSkillEnter = (name: string, element: Element) => {
+    const selected = useRef<HTMLElement | null>(null);
+    const clearSkill = () => {
+        selected.current?.removeAttribute("data-active");
+        selected.current = null;
+        setActiveSkill(null);
+    };
+    const handleSkillEnter = (target: EventTarget) => {
+        const element =
+            target instanceof Element ? target.closest<HTMLElement>("[data-skill]") : null;
+        const name = element?.dataset["skill"];
+        if (!element || !name || selected.current === element) return;
+        selected.current?.removeAttribute("data-active");
+        selected.current = element;
+        element.dataset["active"] = "true";
+
         setActiveSkill(name);
         const rect = element.getBoundingClientRect();
         motionRef.current?.lookAtScreenPoint(
@@ -84,7 +105,7 @@ export const AboutSkill: FC = () => {
 
     return (
         <section ref={sectionRef} className={classNames(styles["about-skill"], "section")}>
-            <h2>{t("title")}</h2>
+            <h2>{title}</h2>
 
             <div className={styles["about-skill__stage"]}>
                 <div
@@ -111,44 +132,23 @@ export const AboutSkill: FC = () => {
                             key={activeSkill ?? ""}
                             className={styles["about-skill__caption-text"]}
                         >
-                            {activeSkill ?? t("hint")}
+                            {activeSkill ?? hint}
                         </span>
                     </p>
                 </div>
 
                 <ul
                     className={styles["about-skill__grid"]}
+                    onFocus={(event) => handleSkillEnter(event.target)}
+                    onBlur={clearSkill}
+                    onPointerOver={(event) => handleSkillEnter(event.target)}
                     onPointerLeave={(event) => {
-                        if (event.pointerType === "mouse") setActiveSkill(null);
+                        if (event.pointerType === "mouse") clearSkill();
                     }}
                 >
-                    {SKILLS.map((skill) => (
-                        <li key={skill.name}>
-                            <a
-                                href={skill.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className={styles["about-skill__item"]}
-                                data-active={activeSkill === skill.name}
-                                onPointerEnter={(event) =>
-                                    handleSkillEnter(skill.name, event.currentTarget)
-                                }
-                                onFocus={(event) =>
-                                    handleSkillEnter(skill.name, event.currentTarget)
-                                }
-                                onBlur={() => setActiveSkill(null)}
-                            >
-                                <span className={styles["about-skill__icon"]}>
-                                    <Image src={skill.icon} alt="" width={32} height={32} />
-                                </span>
-                                <span className={styles["about-skill__name"]}>{skill.name}</span>
-                            </a>
-                        </li>
-                    ))}
+                    {children}
                 </ul>
             </div>
         </section>
     );
-};
-
-export default AboutSkill;
+}

@@ -24,11 +24,11 @@
             "paragraph2": "В коде ценю <types>строгую типизацию</types>, чистую <architecture>архитектуру</architecture> и <pixel>Pixel Perfect</pixel> верстку. Верю, что детали имеют значение.",
             "button": "Посмотреть посты"
         },
-        "AboutSkill": {
+        "Skills": {
             "title": "Мои навыки",
             "hint": "Наведи на навык"
         },
-        "AboutPath": {
+        "Path": {
             "title": "Мой путь",
             "items": {
                 "nda_company": {
