@@ -6,7 +6,6 @@ import styles from "./MobileMenu.module.scss";
 import { Link, usePathname } from "@/i18n/navigation";
 import Modal from "@/components/Modal";
 import { useModal } from "@/hooks/useModal";
-import { classNames } from "@/lib/classNames";
 import { useTranslations } from "next-intl";
 
 interface MobileMenuProps {
@@ -16,7 +15,7 @@ interface MobileMenuProps {
 
 export const MobileMenu: FC<MobileMenuProps> = (props) => {
     const { links, ariaLabel } = props;
-    const { open, toggleModal, closeModal } = useModal();
+    const { open, openModal, closeModal } = useModal();
     const pathname = usePathname();
     const t = useTranslations("MobileMenu");
 
@@ -25,13 +24,10 @@ export const MobileMenu: FC<MobileMenuProps> = (props) => {
             <button
                 type="button"
                 aria-haspopup="dialog"
-                onClick={toggleModal}
+                onClick={openModal}
                 aria-expanded={open}
-                aria-label={open ? t("closeMenu") : t("openMenu")}
-                className={classNames(
-                    styles["mobile-menu__trigger"],
-                    open && styles["mobile-menu__trigger--active"]
-                )}
+                aria-label={t("openMenu")}
+                className={styles["mobile-menu__trigger"]}
             >
                 <span className={styles["mobile-menu__line"]} />
                 <span className={styles["mobile-menu__line"]} />
@@ -44,7 +40,7 @@ export const MobileMenu: FC<MobileMenuProps> = (props) => {
                 title={t("dialogTitle")}
                 contentClassName={styles["mobile-menu__panel"]}
             >
-                <nav className={styles["mobile-menu__nav"]} aria-label={ariaLabel}>
+                <nav aria-label={ariaLabel}>
                     <ul className={styles["mobile-menu__list"]}>
                         {links.map(({ href, label }, index) => (
                             <li key={href}>

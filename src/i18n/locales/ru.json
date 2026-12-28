@@ -113,8 +113,7 @@
     },
     "MobileMenu": {
         "dialogTitle": "Навигация",
-        "openMenu": "Открыть меню",
-        "closeMenu": "Закрыть меню"
+        "openMenu": "Открыть меню"
     },
     "LanguageSwitcher": {
         "ariaLabel": "Сменить язык"

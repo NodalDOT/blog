@@ -9,8 +9,6 @@
     }
 
     &__line {
-        @include default-tr;
-
         flex-shrink: 0;
 
         width: 2.4rem;
@@ -18,13 +16,9 @@
         border-radius: 0.2rem;
 
         background: var(--text-color);
-
-        transition-property: transform, opacity;
     }
 
     &__trigger {
-        @include default-tr;
-
         display: flex;
         flex-direction: column;
         gap: 0.55rem;
@@ -37,33 +31,27 @@
         border: none;
 
         background: transparent;
-
-        transition-property: transform;
-
-        &--active {
-            .mobile-menu__line:nth-child(1) {
-                transform: translateY(0.85rem) rotate(45deg);
-            }
-
-            .mobile-menu__line:nth-child(2) {
-                opacity: 0;
-            }
-
-            .mobile-menu__line:nth-child(3) {
-                transform: translateY(-0.85rem) rotate(-45deg);
-            }
-        }
     }
 
     &__panel[role="dialog"] {
-        width: min(60rem, calc(100vw - 3.2rem));
-        max-width: calc(100vw - 3.2rem);
-        padding: 2.4rem;
-        border: 1px solid var(--divider-color);
-        border-radius: 1.6rem;
+        align-self: flex-start;
+
+        width: 100%;
+        max-width: none;
+        max-height: 100dvh;
+        padding: calc(1.6rem + env(safe-area-inset-top)) 4rem 2.4rem;
+        border-radius: 0 0 1.6rem 1.6rem;
 
         @include mobile {
-            padding: 1.6rem;
+            padding-inline: 1.6rem;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            transition: transform 160ms ease-out;
+
+            [aria-hidden="true"] > & {
+                transform: translateY(-2rem);
+            }
         }
     }
 
@@ -85,7 +73,7 @@
         gap: 1.6rem;
         align-items: center;
 
-        min-height: 8.8rem;
+        min-height: clamp(60px, 10dvh, 8.8rem);
         padding: 1.6rem;
         border: 1px solid var(--divider-color);
         border-radius: 0.8rem;
@@ -132,9 +120,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .mobile-menu__link,
-    .mobile-menu__line,
-    .mobile-menu__trigger {
+    .mobile-menu__link {
         transition: none;
     }
 }
