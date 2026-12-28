@@ -1,10 +1,19 @@
 "use client";
 
-import { type FC, type ReactElement, cloneElement, isValidElement } from "react";
-import type { ButtonAsButton, ButtonAsLink, ButtonProps } from "@/components/Button";
+import {
+    type FC,
+    type MouseEventHandler,
+    type ReactElement,
+    cloneElement,
+    isValidElement,
+} from "react";
+
+type ScrollTrigger = {
+    onClick?: MouseEventHandler<HTMLButtonElement | HTMLAnchorElement>;
+};
 
 type ScrollButtonProps = {
-    children: ReactElement<ButtonProps>;
+    children: ReactElement<ScrollTrigger>;
     target?: string;
     offset?: number;
     behavior?: ScrollBehavior;
@@ -40,28 +49,13 @@ export const ScrollButton: FC<ScrollButtonProps> = (props) => {
 
     const child = Array.isArray(children) ? children.find((c) => isValidElement(c)) : children;
 
-    if (!isValidElement<ButtonProps>(child)) {
+    if (!isValidElement<ScrollTrigger>(child)) {
         return <>{children}</>;
     }
 
-    const childProps = (child.props ?? {}) as ButtonProps;
-
-    if (childProps.as === "a") {
-        const el = child as ReactElement<ButtonAsLink>;
-        const elProps = (el.props ?? {}) as ButtonAsLink;
-        return cloneElement(el, {
-            onClick: (event: React.MouseEvent<HTMLAnchorElement>) => {
-                elProps.onClick?.(event);
-                scroll();
-            },
-        });
-    }
-
-    const el = child as ReactElement<ButtonAsButton>;
-    const elProps = (el.props ?? {}) as ButtonAsButton;
-    return cloneElement(el, {
-        onClick: (event: React.MouseEvent<HTMLButtonElement>) => {
-            elProps.onClick?.(event);
+    return cloneElement(child, {
+        onClick: (event) => {
+            child.props.onClick?.(event);
             scroll();
         },
     });

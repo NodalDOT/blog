@@ -35,23 +35,7 @@
         transform: translate(-50%, -50%);
     }
 
-    &__scroll-button.footer__scroll-button {
-        --btn-padding: 0.6rem;
-        --btn-radius: 50%;
-        --btn-bg: var(--background-color);
-        --btn-color: var(--text-color);
-        --btn-border: none;
-        --btn-before-bg: var(--background-contrast-color);
-        --btn-hover-color: var(--text-contrast-color);
-
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-
-        @include mobile {
-            --btn-padding: 1rem;
-        }
-
+    &__scroll-button {
         &::after {
             @include default-tr;
 

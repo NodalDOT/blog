@@ -94,8 +94,7 @@
     }
 
     &__hero-media-frame &__play-button {
-        --btn-padding: 0;
-        --btn-radius: 50%;
+        --button-icon-size: 4.8rem;
 
         @include box(6.4rem);
 
@@ -105,16 +104,14 @@
         left: 50%;
         transform: translate(-50%, -50%);
 
+        padding: 0;
+
         @include tablet {
             @include box(5.6rem);
         }
 
         @include mobile {
             @include box(5.2rem);
-        }
-
-        > span {
-            @include box(4.8rem);
         }
     }
 
@@ -138,11 +135,5 @@
 
         object-fit: contain;
         background: var(--background-contrast-color);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .post-detail__play-button::before {
-        transition: none;
     }
 }

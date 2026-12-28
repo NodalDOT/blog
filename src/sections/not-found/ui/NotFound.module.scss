@@ -101,7 +101,7 @@
     }
 
     &__button.not-found__button {
-        --btn-border: 1px solid var(--text-contrast-color);
+        border-color: var(--text-contrast-color);
     }
 
     &__button--ghost {

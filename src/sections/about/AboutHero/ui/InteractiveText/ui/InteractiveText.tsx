@@ -31,9 +31,7 @@ export const InteractiveText: FC = () => {
             </p>
 
             <div className={styles["interactive-text__actions"]}>
-                <Button as="a" href="/posts">
-                    {t("button")}
-                </Button>
+                <Button href="/posts">{t("button")}</Button>
             </div>
         </div>
     );

@@ -21,10 +21,13 @@ export async function Footer() {
             <div className={styles["footer__scroll"]}>
                 <ScrollButton>
                     <Button
-                        leftIcon={<Icon name="arrow-up" />}
-                        ariaLabel={t("scrollToTop")}
+                        iconOnly
+                        variant="secondary"
+                        aria-label={t("scrollToTop")}
                         className={styles["footer__scroll-button"]}
-                    />
+                    >
+                        <Icon name="arrow-up" />
+                    </Button>
                 </ScrollButton>
             </div>
         </footer>

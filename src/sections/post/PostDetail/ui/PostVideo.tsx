@@ -25,12 +25,15 @@ export const PostVideo = ({ src }: { src: string }) => {
     return (
         <>
             <Button
+                iconOnly
                 type="button"
-                ariaLabel={t("playVideo")}
+                aria-label={t("playVideo")}
                 className={styles["post-detail__play-button"]}
-                leftIcon={<Icon name="play" />}
+
                 onClick={openModal}
-            />
+            >
+                <Icon name="play" />
+            </Button>
             <Modal
                 open={open}
                 onClose={closeModal}

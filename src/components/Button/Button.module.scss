@@ -1,15 +1,6 @@
 @use "@/shared/styles/utils/index" as *;
 
 .button {
-    --btn-padding: 1.2rem 1.6rem;
-    --btn-border: 1px solid var(--divider-color);
-    --btn-radius: 1.2rem;
-    --btn-color: var(--text-contrast-color);
-    --btn-bg: var(--background-contrast-color);
-    --btn-before-bg: var(--background-color);
-    --btn-hover-color: var(--text-color);
-    --btn-active-before-bg: var(--active-background-color);
-
     @include default-tr;
     @include font-size(button);
 
@@ -23,19 +14,19 @@
     align-items: center;
     justify-content: center;
 
-    padding: var(--btn-padding);
-    border: var(--btn-border);
-    border-radius: var(--btn-radius);
+    padding: 1.2rem 1.6rem;
+    border: 1px solid var(--divider-color);
+    border-radius: 1.2rem;
 
-    color: var(--btn-color);
+    color: var(--text-contrast-color);
     text-decoration: none;
 
-    background-color: var(--btn-bg);
+    background-color: var(--background-contrast-color);
 
     transition-property: color, background-color;
 
     @include mobile {
-        --btn-padding: 1.4rem 2rem;
+        padding: 1.4rem 2rem;
     }
 
     &::before {
@@ -51,44 +42,63 @@
 
         width: 0;
         height: 0;
-        border-radius: 50%;
+        border-radius: 16rem;
 
-        background-color: var(--btn-before-bg);
+        background-color: var(--background-color);
 
         transition-property: background-color, width, height;
     }
 
     &:hover {
-        color: var(--btn-hover-color);
+        color: var(--text-color);
     }
 
-    &--hovered {
-        color: var(--btn-hover-color);
+    &--secondary {
+        border: none;
+        color: var(--text-color);
+        background-color: var(--background-color);
+
+        &::before {
+            background-color: var(--background-contrast-color);
+        }
+
+        &:hover {
+            color: var(--text-contrast-color);
+        }
+    }
+
+    &--icon-only {
+        padding: 0.6rem;
+        border-radius: 50%;
+
+        @include mobile {
+            padding: 1rem;
+        }
     }
 
     &:active::before {
         color: var(--active-text-color);
-        background-color: var(--btn-active-before-bg);
+        background-color: var(--active-background-color);
     }
 
-    &--disabled {
+    &:disabled {
         cursor: not-allowed;
         opacity: 0.6;
     }
 
     &__icon {
-        @include box(2.4rem);
+        @include box(var(--button-icon-size, 2.4rem));
 
         display: inline-flex;
         align-items: center;
         justify-content: center;
 
         @include tablet {
-            @include box(2rem);
+            @include box(var(--button-icon-size, 2rem));
         }
 
         @include mobile {
-            @include box(2rem);
+            @include box(var(--button-icon-size, 2rem));
         }
 
         > svg {
@@ -96,23 +106,20 @@
         }
     }
 
-    &__text {
-        position: relative;
-        z-index: 1;
-    }
-
     &:hover::before {
         width: 200%;
         height: 200%;
     }
 
-    &--hovered::before {
-        width: 200%;
-        height: 200%;
-    }
-
-    > * {
+    &__text,
+    &__icon {
         position: relative;
         z-index: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .button::before {
+        transition: none;
     }
 }
