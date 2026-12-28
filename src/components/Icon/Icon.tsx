@@ -1,11 +1,9 @@
-"use client";
-
-import React, { type CSSProperties, type FC } from "react";
+import type { CSSProperties } from "react";
 import styles from "./Icon.module.scss";
 import { classNames } from "@/shared/lib/classNames";
-import { ICON_PATHS, type IconName } from "./paths";
+import { ICON_PATHS } from "./paths";
 
-export type { IconName } from "./paths";
+export type IconName = keyof typeof ICON_PATHS;
 
 export interface IconProps {
     name: IconName;
@@ -16,7 +14,7 @@ export interface IconProps {
     style?: CSSProperties | undefined;
 }
 
-const IconComponent: FC<IconProps> = ({ name, size = 24, color, className, ariaLabel, style }) => {
+export default function Icon({ name, size = 24, color, className, ariaLabel, style }: IconProps) {
     const accessibleProps = ariaLabel
         ? { role: "img" as const, "aria-label": ariaLabel }
         : { "aria-hidden": true };
@@ -41,6 +39,4 @@ const IconComponent: FC<IconProps> = ({ name, size = 24, color, className, ariaL
             {ICON_PATHS[name]}
         </svg>
     );
-};
-
-export const Icon = React.memo(IconComponent);
+}

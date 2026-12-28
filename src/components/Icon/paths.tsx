@@ -1,25 +1,4 @@
-import type { ReactNode } from "react";
-
-export type IconName =
-    | "chevron-down"
-    | "search"
-    | "languages"
-    | "code-2"
-    | "layers"
-    | "graduation-cap"
-    | "x"
-    | "play"
-    | "arrow-up-right"
-    | "arrow-up"
-    | "arrow-down"
-    | "arrow-left"
-    | "sun"
-    | "moon"
-    | "list"
-    | "image"
-    | "video";
-
-export const ICON_PATHS: Record<IconName, ReactNode> = {
+export const ICON_PATHS = {
     "chevron-down": <path d="m6 9 6 6 6-6" />,
     search: (
         <>

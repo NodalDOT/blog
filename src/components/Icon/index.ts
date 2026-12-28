@@ -1,2 +1,1 @@
-export { Icon } from "./ui/Icon";
-export type { IconName, IconProps } from "./ui/Icon";
+export { default as Icon, type IconName, type IconProps } from "./Icon";
