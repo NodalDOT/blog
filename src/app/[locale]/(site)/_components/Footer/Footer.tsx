@@ -1,5 +1,5 @@
 import styles from "./Footer.module.scss";
-import ScrollButton from "@/components/ScrollButton";
+import Button from "@/components/Button";
 import Link from "@/components/Link";
 import { Icon } from "@/components/Icon";
 import { EMAIL } from "@/config/contacts";
@@ -18,14 +18,15 @@ export async function Footer() {
             </span>
 
             <div className={styles["footer__scroll"]}>
-                <ScrollButton
+                <Button
+                    href="#top"
                     iconOnly
                     variant="secondary"
                     aria-label={t("scrollToTop")}
                     className={styles["footer__scroll-button"]}
                 >
                     <Icon name="arrow-up" />
-                </ScrollButton>
+                </Button>
             </div>
         </footer>
     );

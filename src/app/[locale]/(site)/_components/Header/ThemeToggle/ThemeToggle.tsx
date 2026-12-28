@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import styles from "./ThemeToggle.module.scss";
 import { useTheme } from "@/app/providers/theme";
 
-const ThemeToggle: React.FC = () => {
+const ThemeToggleComponent: React.FC = () => {
     const { toggleTheme } = useTheme();
     const t = useTranslations();
 
@@ -25,4 +25,4 @@ const ThemeToggle: React.FC = () => {
     );
 };
 
-export const MemoizedThemeToggle = React.memo(ThemeToggle);
+export const ThemeToggle = React.memo(ThemeToggleComponent);

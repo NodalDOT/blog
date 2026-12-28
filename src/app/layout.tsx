@@ -39,7 +39,9 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                 <meta name="color-scheme" content="light dark" />
                 <script id="theme-init" dangerouslySetInnerHTML={{ __html: themeInitScript }} />
             </head>
-            <body className={`${montserrat.variable} ${montserrat.className}`}>{children}</body>
+            <body id="top" className={`${montserrat.variable} ${montserrat.className}`}>
+                {children}
+            </body>
         </html>
     );
 }

@@ -4,14 +4,14 @@ import { useEffect, useMemo, useRef, type FC } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import styles from "./Header.module.scss";
 
-import IconLink from "@/shared/ui/IconLink";
+import { IconLink } from "./IconLink/IconLink";
 import { throttle } from "@/lib/throttle";
 import { GITHUB_URL } from "@/config/contacts";
-import { getNavigationsLinks } from "../model/navigation";
-import ThemeToggle from "./ThemeToggle";
-import LanguageSwitcher from "./LanguageSwitcher";
-import MobileMenu from "./MobileMenu";
-import Navigation from "./Navigation";
+import { getNavigationsLinks } from "./navigation";
+import { ThemeToggle } from "./ThemeToggle/ThemeToggle";
+import { LanguageSwitcher } from "./LanguageSwitcher/LanguageSwitcher";
+import { MobileMenu } from "./MobileMenu/MobileMenu";
+import { Navigation } from "./Navigation/Navigation";
 
 export const Header: FC = () => {
     const locale = useLocale();

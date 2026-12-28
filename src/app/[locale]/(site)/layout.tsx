@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import { PageTransition } from "./PageTransition";
 import { getTranslations } from "next-intl/server";
-import Header from "@/widgets/Header";
-import Footer from "@/widgets/Footer";
+import { Header } from "./_components/Header/Header";
+import { Footer } from "./_components/Footer/Footer";
 
 export default async function SiteLayout({ children }: { children: ReactNode }) {
     const t = await getTranslations("SkipLink");

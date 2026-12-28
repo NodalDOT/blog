@@ -16,7 +16,7 @@ interface IconLinkProps {
     size?: "sm" | "md" | "lg";
 }
 
-const IconLink: FC<IconLinkProps> = (props) => {
+const IconLinkComponent: FC<IconLinkProps> = (props) => {
     const {
         href,
         ariaLabel,
@@ -46,4 +46,4 @@ const IconLink: FC<IconLinkProps> = (props) => {
     );
 };
 
-export const MemoizedIconLink = React.memo(IconLink);
+export const IconLink = React.memo(IconLinkComponent);
