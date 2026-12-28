@@ -89,7 +89,7 @@
         }
 
         input {
-            @include font-size(control);
+            @include typography(control);
 
             width: 100%;
             min-width: 0;
@@ -171,7 +171,7 @@
 
     &__view-option {
         @include default-tr;
-        @include font-size(control-medium);
+        @include typography(control-medium);
 
         display: flex;
         gap: 0.6rem;
@@ -211,7 +211,7 @@
     }
 
     &__count {
-        @include font-size(control);
+        @include typography(control);
 
         flex-shrink: 0;
         align-self: center;

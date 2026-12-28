@@ -89,7 +89,7 @@
 
             a {
                 @include default-tr;
-                @include font-size(body-semibold);
+                @include typography(body-semibold);
 
                 display: block;
 

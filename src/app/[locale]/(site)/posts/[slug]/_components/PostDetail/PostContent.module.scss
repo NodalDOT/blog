@@ -13,7 +13,7 @@
 }
 
 .post-content {
-    @include font-size(article-body);
+    @include typography(article-body);
 
     grid-area: content;
 
@@ -57,11 +57,11 @@
     }
 
     h2 {
-        @include font-size(article-h2);
+        @include typography(article-h2);
     }
 
     h3 {
-        @include font-size(article-h3);
+        @include typography(article-h3);
 
         margin-top: 3.2rem;
     }
@@ -89,7 +89,7 @@
     }
 
     strong {
-        @include font-size(emphasis);
+        @include typography(emphasis);
     }
 
     a {
@@ -153,7 +153,7 @@
     }
 
     pre {
-        @include font-size(article-code-block);
+        @include typography(article-code-block);
 
         overflow-x: auto;
 
@@ -175,11 +175,11 @@
     }
 
     code {
-        @include font-size(code-family);
+        @include typography(code-family);
     }
 
     :not(pre) > code {
-        @include font-size(article-code-inline);
+        @include typography(article-code-inline);
 
         padding: 0.08em 0.15em;
         border-radius: 0.3em;

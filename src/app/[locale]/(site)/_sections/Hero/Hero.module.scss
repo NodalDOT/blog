@@ -77,11 +77,11 @@
 }
 
 .main-hero__greeting {
-    @include font-size(control);
+    @include typography(control);
 }
 
 .main-hero__title {
-    @include font-size(h1);
+    @include typography(h1);
 
     text-wrap: balance;
 }

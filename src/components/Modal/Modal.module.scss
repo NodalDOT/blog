@@ -68,7 +68,7 @@
     }
 
     &__title {
-        @include font-size(modal-title);
+        @include typography(modal-title);
 
         min-width: 0;
         margin: 0 auto 0 0;

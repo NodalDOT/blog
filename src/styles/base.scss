@@ -17,7 +17,7 @@ html {
 body {
     --header-height: 9.6rem;
 
-    @include font-size(body);
+    @include typography(body);
 
     overflow-x: hidden;
     color: var(--text-color);
@@ -70,25 +70,25 @@ body {
 }
 
 h1 {
-    @include font-size(h1);
+    @include typography(h1);
 }
 
 h2 {
-    @include font-size(h2);
+    @include typography(h2);
 }
 
 h3 {
-    @include font-size(h3);
+    @include typography(h3);
 }
 
 p {
-    @include font-size(body);
+    @include typography(body);
 
     color: var(--text-color);
 }
 
 button {
-    @include font-size(button);
+    @include typography(button);
 }
 
 h1,

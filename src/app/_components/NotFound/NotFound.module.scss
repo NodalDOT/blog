@@ -60,7 +60,7 @@
     }
 
     &__glitch {
-        @include font-size(glitch);
+        @include typography(glitch);
 
         position: relative;
 
@@ -95,7 +95,7 @@
     }
 
     &__message {
-        @include font-size(h2);
+        @include typography(h2);
 
         color: var(--text-contrast-color);
     }

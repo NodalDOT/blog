@@ -156,7 +156,7 @@
     }
 
     &__code-container {
-        @include font-size(workspace-code-family);
+        @include typography(workspace-code-family);
 
         position: relative;
         overflow: hidden;
@@ -286,7 +286,7 @@
         background: var(--mug-color);
 
         &::after {
-            @include font-size(body-bold);
+            @include typography(body-bold);
 
             content: "JS";
 

@@ -21,7 +21,7 @@
     }
 
     &__paragraph {
-        @include font-size(h3);
+        @include typography(h3);
     }
 
     &__fill-word {

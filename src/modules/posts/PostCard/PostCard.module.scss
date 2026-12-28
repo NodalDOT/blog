@@ -82,8 +82,9 @@
 
     &__title {
         margin: 0;
-        font-size: clamp(2rem, 1.65vw, 2.6rem);
-        line-height: 1.25;
+
+        @include typography(post-card-title);
+
         text-wrap: balance;
     }
 
@@ -97,8 +98,8 @@
     &__subtitle {
         margin: 1rem 0 0;
 
-        font-size: 1.6rem;
-        line-height: 1.5;
+        @include typography(post-card-subtitle);
+
         color: var(--text-2-color);
         text-wrap: pretty;
     }

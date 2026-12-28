@@ -2,7 +2,7 @@
 
 .button {
     @include default-tr;
-    @include font-size(button);
+    @include typography(button);
 
     cursor: pointer;
 

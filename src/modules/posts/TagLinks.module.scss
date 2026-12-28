@@ -1,7 +1,7 @@
 @use "@/styles/utils/index" as *;
 
 .tags {
-    @include font-size(control-medium);
+    @include typography(control-medium);
 
     display: flex;
     flex-wrap: wrap;

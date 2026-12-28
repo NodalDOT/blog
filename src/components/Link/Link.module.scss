@@ -1,7 +1,7 @@
 @use "@/styles/utils/index" as *;
 
 .link {
-    @include font-size(body-bold);
+    @include typography(body-bold);
 
     position: relative;
     display: inline-block;

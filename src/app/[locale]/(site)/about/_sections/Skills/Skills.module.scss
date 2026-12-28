@@ -156,7 +156,7 @@
     }
 
     &__caption {
-        @include font-size(h3);
+        @include typography(h3);
 
         min-height: 1.2em;
         margin: 0;
@@ -164,7 +164,7 @@
         text-align: center;
 
         @include mobile {
-            @include font-size(h4);
+            @include typography(h4);
         }
     }
 
@@ -246,7 +246,7 @@
     }
 
     &__name {
-        @include font-size(body-bold);
+        @include typography(body-bold);
 
         overflow: hidden;
         max-width: 100%;

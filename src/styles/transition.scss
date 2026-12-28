@@ -1,3 +1,5 @@
+@use "utils/typography" as *;
+
 ::view-transition {
     pointer-events: none;
 }
@@ -85,9 +87,8 @@
     padding: 16px 24px;
     border-radius: 20px;
 
-    font-size: 18px;
-    font-weight: 600;
-    line-height: 1.2;
+    @include typography(route-loading);
+
     color: var(--background-color);
 
     visibility: hidden;
@@ -130,7 +131,8 @@
     > span {
         display: flex;
         grid-area: 2 / 1;
-        letter-spacing: 0.025em;
+
+        @include typography(route-loading-label);
     }
 
     &[aria-hidden="false"] {

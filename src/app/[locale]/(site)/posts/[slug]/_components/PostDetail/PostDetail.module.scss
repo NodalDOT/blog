@@ -48,7 +48,7 @@
     }
 
     &__published {
-        @include font-size(control);
+        @include typography(control);
 
         display: flex;
         flex-wrap: wrap;
@@ -63,7 +63,7 @@
         overflow-wrap: anywhere;
 
         time {
-            @include font-size(control-medium);
+            @include typography(control-medium);
 
             color: var(--text-color);
         }
@@ -106,24 +106,16 @@
     }
 
     &__title {
-        @include font-size(article-title);
+        @include typography(article-title);
 
         text-wrap: balance;
-
-        @media (width >= 1024px) {
-            font-size: clamp(3.2rem, 3vw, 4.8rem);
-        }
     }
 
     &__subtitle {
-        @include font-size(article-subtitle);
+        @include typography(article-subtitle);
 
         color: var(--text-2-color);
         text-wrap: pretty;
-
-        @include mobile {
-            font-size: 1.6rem;
-        }
     }
 
     &__content-layout {
