@@ -5,7 +5,6 @@ import type { ReactNode } from "react";
 import type { Viewport } from "next";
 import LocaleHtmlLang from "./LocaleHtmlLang";
 import { ThemeProvider } from "../providers/theme";
-import { ResponsiveProvider } from "../providers/responsive";
 
 export const viewport: Viewport = {
     themeColor: "#ffffff",
@@ -25,9 +24,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
     return (
         <NextIntlClientProvider locale={locale}>
             <LocaleHtmlLang locale={locale} />
-            <ThemeProvider>
-                <ResponsiveProvider>{children}</ResponsiveProvider>
-            </ThemeProvider>
+            <ThemeProvider>{children}</ThemeProvider>
         </NextIntlClientProvider>
     );
 }
