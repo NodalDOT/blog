@@ -2,16 +2,13 @@
 
 import { type ReactNode, useRef } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
+import { ScrollTrigger } from "@/lib/gsap/scrollTrigger";
+import { useGSAP } from "@/lib/gsap/react";
 
 import { assertDefined } from "@/lib/assert";
 import { classNames } from "@/lib/classNames";
 import { debounce } from "@/lib/debounce";
-import { initGsap } from "@/lib/gsap/init";
 import styles from "./Path.module.scss";
-
-initGsap();
 
 export function PathAnimation({ children }: { children: ReactNode }) {
     const containerRef = useRef<HTMLElement>(null);

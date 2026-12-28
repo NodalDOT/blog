@@ -20,7 +20,7 @@ export function usePupilMotion() {
 
         return () => {
             cancelled = true;
-            cleanup?.();
+            if (cleanup) cleanup();
         };
     }, []);
 

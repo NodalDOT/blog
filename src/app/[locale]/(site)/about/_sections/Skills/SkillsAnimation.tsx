@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import gsap from "gsap";
 
+import { useGSAP } from "@/lib/gsap/react";
 import { classNames } from "@/lib/classNames";
 import { createPupilMotion, type PupilMotion } from "@/lib/pupilMotion";
 
@@ -28,51 +29,54 @@ export function SkillsAnimation({
     const activeSkillRef = useRef<string | null>(null);
     const [activeSkill, setActiveSkill] = useState<string | null>(null);
 
-    useEffect(() => {
-        const media = gsap.matchMedia();
+    useGSAP(
+        () => {
+            const media = gsap.matchMedia();
 
-        media.add("(prefers-reduced-motion: no-preference)", () => {
-            const section = sectionRef.current;
-            const sclera = scleraRef.current;
-            const pupil = pupilRef.current;
-            if (!section || !sclera || !pupil) return;
+            media.add("(prefers-reduced-motion: no-preference)", () => {
+                const section = sectionRef.current;
+                const sclera = scleraRef.current;
+                const pupil = pupilRef.current;
+                if (!section || !sclera || !pupil) return;
 
-            const motion = createPupilMotion({
-                pupil,
-                sclera,
-                squintRatio: SQUINT_RATIO,
-                isSquinting: () => activeSkillRef.current !== null,
-            });
-            motionRef.current = motion;
-            let frame = 0;
-
-            const handleMove = (event: PointerEvent) => {
-                if (event.pointerType !== "mouse" || frame) return;
-                frame = requestAnimationFrame(() => {
-                    frame = 0;
-                    motion.lookAtScreenPoint(event.clientX, event.clientY, FULL_LOOK_DISTANCE);
+                const motion = createPupilMotion({
+                    pupil,
+                    sclera,
+                    squintRatio: SQUINT_RATIO,
+                    isSquinting: () => activeSkillRef.current !== null,
                 });
-            };
-            const handleLeave = () => {
-                cancelAnimationFrame(frame);
-                frame = 0;
-                motion.lookAt(0, 0, { stiffness: 14 });
-            };
+                motionRef.current = motion;
+                let frame = 0;
 
-            section.addEventListener("pointermove", handleMove, { passive: true });
-            section.addEventListener("pointerleave", handleLeave);
+                const handleMove = (event: PointerEvent) => {
+                    if (event.pointerType !== "mouse" || frame) return;
+                    frame = requestAnimationFrame(() => {
+                        frame = 0;
+                        motion.lookAtScreenPoint(event.clientX, event.clientY, FULL_LOOK_DISTANCE);
+                    });
+                };
+                const handleLeave = () => {
+                    cancelAnimationFrame(frame);
+                    frame = 0;
+                    motion.lookAt(0, 0, { stiffness: 14 });
+                };
 
-            return () => {
-                cancelAnimationFrame(frame);
-                section.removeEventListener("pointermove", handleMove);
-                section.removeEventListener("pointerleave", handleLeave);
-                motion.destroy();
-                motionRef.current = null;
-            };
-        });
+                section.addEventListener("pointermove", handleMove, { passive: true });
+                section.addEventListener("pointerleave", handleLeave);
 
-        return () => media.revert();
-    }, []);
+                return () => {
+                    cancelAnimationFrame(frame);
+                    section.removeEventListener("pointermove", handleMove);
+                    section.removeEventListener("pointerleave", handleLeave);
+                    motion.destroy();
+                    motionRef.current = null;
+                };
+            });
+
+            return () => media.revert();
+        },
+        { scope: sectionRef }
+    );
 
     useEffect(() => {
         activeSkillRef.current = activeSkill;

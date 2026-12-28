@@ -1,7 +1,6 @@
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ScrollTrigger } from "@/lib/gsap/scrollTrigger";
 
-import { initGsap } from "@/lib/gsap/init";
 import { createPupilMotion } from "@/lib/pupilMotion";
 
 import styles from "./Mascot.module.scss";
@@ -28,7 +27,6 @@ export function animateEye(container: HTMLDivElement) {
     const sclera = container.querySelector<HTMLDivElement>(`.${styles["eye__sclera"]}`);
     if (!pupil || !sclera) return;
 
-    initGsap();
     const media = gsap.matchMedia(container);
 
     media.add("(prefers-reduced-motion: no-preference)", () => {

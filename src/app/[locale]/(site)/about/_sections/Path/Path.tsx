@@ -2,6 +2,7 @@ import { useTranslations } from "next-intl";
 import { Icon } from "@/components/Icon";
 import { PathAnimation } from "./PathAnimation";
 import styles from "./Path.module.scss";
+
 const ICON_MAP = {
     nda_company: <Icon name="layers" size={64} />,
     university: <Icon name="graduation-cap" size={64} />,
