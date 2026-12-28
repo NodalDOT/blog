@@ -1,6 +1,6 @@
 import "@/styles/index.scss";
 import { NextIntlClientProvider } from "next-intl";
-import NotFound from "@/sections/not-found";
+import { NotFound } from "@/app/_components/NotFound/NotFound";
 import enMessages from "@/i18n/locales/en.json";
 
 export default function NotFoundRouter() {
