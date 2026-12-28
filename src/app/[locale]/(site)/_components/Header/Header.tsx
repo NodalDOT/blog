@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, type FC } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import type { PostPaths } from "@/modules/posts/server/getPosts";
 import styles from "./Header.module.scss";
 
 import { Icon } from "@/components/Icon";
@@ -13,7 +14,7 @@ import { LanguageSwitcher } from "./LanguageSwitcher/LanguageSwitcher";
 import { MobileMenu } from "./MobileMenu/MobileMenu";
 import { Navigation } from "./Navigation/Navigation";
 
-export const Header: FC = () => {
+export const Header: FC<{ postPaths: PostPaths }> = ({ postPaths }) => {
     const locale = useLocale();
     const t = useTranslations();
     const headerRef = useRef<HTMLElement | null>(null);
@@ -78,7 +79,7 @@ export const Header: FC = () => {
 
             <div className={styles["header__settings"]}>
                 <ThemeToggle />
-                <LanguageSwitcher />
+                <LanguageSwitcher postPaths={postPaths} />
             </div>
         </header>
     );

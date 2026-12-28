@@ -5,17 +5,9 @@ import type { Locale } from "@/i18n/types";
 import { resolveAbsoluteAssetUrl } from "@/lib/resolveAbsoluteAssetUrl";
 import type { Post } from "@/modules/posts/types";
 
-export async function PostStructuredData({
-    locale,
-    slug,
-    post,
-}: {
-    locale: Locale;
-    slug: string;
-    post: Post;
-}) {
+export async function PostStructuredData({ locale, post }: { locale: Locale; post: Post }) {
     const tNav = await getTranslations({ locale, namespace: "Nav" });
-    const postUrl = `${SITE.url}/${locale}${ROUTES.post(slug)}`;
+    const postUrl = `${SITE.url}/${locale}${ROUTES.post(post.slug)}`;
     const imageUrl = resolveAbsoluteAssetUrl(SITE.url, post.image.src);
     const jsonLd = {
         "@context": "https://schema.org",

@@ -26,7 +26,7 @@ export async function Posts() {
                     }}
                 >
                     {posts.map((post) => (
-                        <PostCard key={post.id} post={post} />
+                        <PostCard key={post.slug} post={post} />
                     ))}
                 </PostsSwiper>
             )}

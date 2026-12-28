@@ -1,8 +1,9 @@
 import { cache } from "react";
-import { getPostSlugs, loadPost } from "./postFiles";
+import { loadPost } from "./postFiles";
+
+import { getPosts } from "./getPosts";
 
 export const getPost = cache(async (locale: string, slug: string) => {
-    if (!(await getPostSlugs(locale)).includes(slug)) return undefined;
-
-    return loadPost(locale, slug);
+    const post = (await getPosts(locale)).find((post) => post.slug === slug);
+    return post ? loadPost(locale, post) : undefined;
 });

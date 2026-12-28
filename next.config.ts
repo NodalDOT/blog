@@ -5,6 +5,21 @@ import createMDX from "@next/mdx";
 const nextConfig: NextConfig = {
     reactStrictMode: true,
     experimental: { globalNotFound: true },
+    async redirects() {
+        const legacyPosts = {
+            "1": { en: "building-my-blog", ru: "pervyy-blog" },
+            "2": { en: "tailwind-todo", ru: "todo-na-tailwind" },
+            "3": { en: "code-trace", ru: "code-trace" },
+            "4": { en: "promise-internals", ru: "kak-ustroen-promise" },
+        };
+        return Object.entries(legacyPosts).flatMap(([id, translations]) =>
+            Object.entries(translations).map(([locale, slug]) => ({
+                source: `/${locale}/posts/${id}`,
+                destination: `/${locale}/posts/${slug}`,
+                permanent: false,
+            }))
+        );
+    },
     async headers() {
         return [
             {

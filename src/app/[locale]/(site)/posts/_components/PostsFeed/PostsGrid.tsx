@@ -19,7 +19,7 @@ const PostsGridComponent: FC<PostsGridProps> = ({ posts, viewMode }) => {
             data-view-mode={viewMode}
         >
             {posts.map((post) => (
-                <PostCard key={post.id} post={post} showVideo={viewMode === "video"} />
+                <PostCard key={post.slug} post={post} showVideo={viewMode === "video"} />
             ))}
         </div>
     );

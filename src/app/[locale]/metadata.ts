@@ -7,7 +7,7 @@ import type { Locale } from "@/i18n/types";
 import { routing } from "@/i18n/routing";
 
 interface PageSEOParams {
-    availableLocales?: readonly Locale[];
+    alternatePaths?: Partial<Record<Locale, string>>;
     title: string;
     description: string;
     openGraphTitle?: string;
@@ -19,7 +19,7 @@ interface PageSEOParams {
 }
 
 export function createPageMetadata({
-    availableLocales = routing.locales,
+    alternatePaths,
     title,
     description,
     openGraphTitle,
@@ -38,8 +38,11 @@ export function createPageMetadata({
     const image = openGraphImage || SITE.defaultImage;
     const ogImageUrl = resolveAbsoluteAssetUrl(SITE.url, image);
     const localizedAlternates: Record<string, string> = {};
-    for (const lang of availableLocales)
-        localizedAlternates[lang] = path.replace(`/${locale}`, `/${lang}`);
+    for (const lang of routing.locales) {
+        if (!alternatePaths) localizedAlternates[lang] = path.replace(`/${locale}`, `/${lang}`);
+        else if (alternatePaths[lang])
+            localizedAlternates[lang] = `/${lang}${alternatePaths[lang]}`;
+    }
     const fallback = localizedAlternates[routing.defaultLocale];
     if (fallback) localizedAlternates["x-default"] = fallback;
     return {

@@ -12,12 +12,12 @@ export interface PostCardProps {
 }
 
 export function PostCard({ post, showVideo }: PostCardProps) {
-    const { id, title, subtitle, image, videoUrl } = post;
+    const { slug, title, subtitle, image, videoUrl } = post;
     const imageSrc = image.thumbnailSrc?.trim() || image.src;
 
     return (
-        <article data-id={id} className={styles["post-card"]}>
-            <Link href={ROUTES.post(id)} className={styles["post-card__link"]}>
+        <article data-slug={slug} className={styles["post-card"]}>
+            <Link href={ROUTES.post(slug)} className={styles["post-card__link"]}>
                 <h3 className={styles["post-card__title"]}>{title}</h3>
                 <Icon name="arrow-up-right" className={styles["post-card__arrow"]} />
             </Link>

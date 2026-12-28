@@ -1,40 +1,51 @@
-import { getPosts } from "./getPosts";
-import { readPostMetadata, getPostSlugs } from "./postFiles";
+import { getPosts, getPostPaths } from "./getPosts";
+import { readPostMetadata, getPostIds } from "./postFiles";
 
 jest.mock("./postFiles", () => ({
-    getPostSlugs: jest.fn(),
+    getPostIds: jest.fn(),
     readPostMetadata: jest.fn(),
 }));
 
 beforeEach(() => {
     jest.clearAllMocks();
-    jest.mocked(getPostSlugs).mockResolvedValue(["9", "1"]);
-    jest.mocked(readPostMetadata).mockImplementation(async (_locale, slug) => ({
-        id: slug,
+    jest.mocked(getPostIds).mockResolvedValue(["1", "2"]);
+    jest.mocked(readPostMetadata).mockImplementation(async (locale, id) => ({
+        id,
+        slug: locale === "ru" ? `post-${id}` : id === "2" ? "new-post" : "older-post",
         title: "Post",
         subtitle: "Description",
         image: { src: "/post.jpg", alt: "Preview" },
         videoUrl: "",
-        date: slug === "1" ? "2026-08-10" : "2026-05-25",
-        updated: slug === "1" ? "2026-08-10" : "2027-01-01",
+        date: id === "2" ? "2026-08-10" : "2026-05-25",
+        updated: id === "2" ? "2026-08-10" : "2027-01-01",
     }));
 });
 
 it("orders posts by publication date and preserves their metadata", async () => {
     const posts = await getPosts("en");
 
-    expect(getPostSlugs).toHaveBeenCalledTimes(1);
-    expect(posts.map((post) => post.id)).toEqual(["1", "9"]);
+    expect(getPostIds).toHaveBeenCalledTimes(1);
+    expect(posts.map((post) => post.slug)).toEqual(["new-post", "older-post"]);
     expect(posts[1]).toMatchObject({
         updated: "2027-01-01",
         image: { src: "/post.jpg", alt: "Preview" },
     });
-    expect(readPostMetadata).toHaveBeenCalledWith("en", "1");
+    expect(readPostMetadata).toHaveBeenCalledWith("en", "2");
 });
 
 it("returns an empty list when there are no published posts", async () => {
-    jest.mocked(getPostSlugs).mockResolvedValue([]);
+    jest.mocked(getPostIds).mockResolvedValue([]);
 
     expect(await getPosts("en")).toEqual([]);
     expect(readPostMetadata).not.toHaveBeenCalled();
+});
+
+it("pairs localized URLs by file ID", async () => {
+    const paths = await getPostPaths("en");
+    expect(paths["/posts/new-post"]).toEqual({ en: "/posts/new-post", ru: "/posts/post-2" });
+});
+
+it("rejects duplicate slugs within a locale", async () => {
+    jest.mocked(getPostIds).mockResolvedValue(["1", "3"]);
+    await expect(getPosts("en")).rejects.toThrow("Duplicate post slug");
 });

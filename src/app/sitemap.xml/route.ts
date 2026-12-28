@@ -9,6 +9,7 @@ const STATIC_PATHS = ["", ROUTES.about, ROUTES.posts];
 type SitemapEntry = {
     locale: (typeof routing.locales)[number];
     path: string;
+    postId?: string;
     lastModified?: string;
 };
 
@@ -52,7 +53,8 @@ function getStaticEntries(locale: SitemapEntry["locale"], posts: Post[]) {
 function getPostEntries(locale: SitemapEntry["locale"], posts: Post[]): SitemapEntry[] {
     return posts.map((post) => ({
         locale,
-        path: ROUTES.post(post.id),
+        postId: post.id,
+        path: ROUTES.post(post.slug),
         lastModified: formatLastModified(new Date(post.updated ?? post.date)),
     }));
 }
@@ -69,11 +71,11 @@ export async function GET() {
         })
     );
     const entries: SitemapEntry[] = localizedEntries.flat();
-    const entriesByPath = new Map<string, SitemapEntry[]>();
+    const translations = new Map<string, SitemapEntry[]>();
     for (const entry of entries) {
-        const alternates = entriesByPath.get(entry.path) ?? [];
+        const alternates = translations.get(entry.postId ?? entry.path) ?? [];
         alternates.push(entry);
-        entriesByPath.set(entry.path, alternates);
+        translations.set(entry.postId ?? entry.path, alternates);
     }
 
     const xml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -81,7 +83,7 @@ export async function GET() {
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${entries
     .map((entry) => {
-        const alternates = entriesByPath.get(entry.path) ?? [];
+        const alternates = translations.get(entry.postId ?? entry.path) ?? [];
         const defaultEntry = alternates.find(({ locale }) => locale === routing.defaultLocale);
         return [
             "  <url>",
