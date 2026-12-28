@@ -42,6 +42,8 @@ Development tools:
 
 ## Run locally
 
+Use Node.js 24 and the pnpm version specified in `package.json`.
+
 ```bash
 git clone https://github.com/NodalDOT/blog.git
 cd blog
@@ -57,16 +59,11 @@ Then open `http://localhost:3000`.
 pnpm dev
 pnpm build
 pnpm start
+pnpm check       # TypeScript, ESLint, Stylelint, Prettier and Jest
+pnpm format      # Write formatting changes
 pnpm lint
-pnpm lint:fix
-pnpm lint:css
-pnpm lint:css:fix
 pnpm type-check
 pnpm test
-pnpm format
-pnpm format:fix
-pnpm fix:all
-pnpm analyze
 ```
 
 ## Project structure

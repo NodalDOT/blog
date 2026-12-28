@@ -7,17 +7,12 @@
         "dev": "next dev",
         "build": "next build",
         "start": "next start",
-        "lint": "eslint src/",
-        "lint:fix": "eslint src/ --fix",
-        "format": "prettier --check .",
-        "format:fix": "prettier --write .",
+        "lint": "eslint src && stylelint \"src/**/*.{css,scss}\"",
+        "format": "prettier --write .",
         "test": "jest",
-        "lint:css": "stylelint '**/*.{scss,css}'",
-        "lint:css:fix": "stylelint '**/*.{scss,css}' --fix",
-        "fix:all": "pnpm run lint:fix && pnpm run lint:css:fix && pnpm run format:fix",
-        "analyze": "ANALYZE=true next build --webpack",
+        "type-check": "tsc --noEmit",
         "prepare": "husky",
-        "type-check": "tsc --noEmit"
+        "check": "pnpm type-check && pnpm lint && prettier --check . && pnpm test"
     },
     "dependencies": {
         "@gsap/react": "^2.1.2",
@@ -38,7 +33,6 @@
         "zod": "^4.6.7"
     },
     "devDependencies": {
-        "@next/bundle-analyzer": "16.4.6",
         "@types/jest": "^30.0.0",
         "@types/mdx": "^2.0.14",
         "@types/node": "^24.19.2",
@@ -56,7 +50,6 @@
         "stylelint": "^17.16.0",
         "stylelint-config-clean-order": "^10.0.0",
         "stylelint-config-standard-scss": "^17.0.0",
-        "ts-jest": "^29.4.15",
         "typescript": "^6.0.3"
     },
     "overrides": {
@@ -75,5 +68,8 @@
         "*.{js,jsx,json,md,mdx}": [
             "prettier --write"
         ]
+    },
+    "engines": {
+        "node": "24.x"
     }
 }

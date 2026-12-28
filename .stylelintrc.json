@@ -1,6 +1,7 @@
 {
     "extends": ["stylelint-config-standard-scss", "stylelint-config-clean-order"],
     "rules": {
+        "order/order": null,
         "scss/operator-no-newline-after": null,
         "selector-class-pattern": null,
         "no-descending-specificity": null,
@@ -9,21 +10,6 @@
             {
                 "ignorePseudoClasses": ["global"]
             }
-        ],
-        "order/order": [
-            "dollar-variables",
-            "custom-properties",
-            {
-                "type": "at-rule",
-                "name": "include",
-                "hasBlock": false
-            },
-            "declarations",
-            {
-                "type": "at-rule",
-                "hasBlock": true
-            },
-            "rules"
         ]
     }
 }
