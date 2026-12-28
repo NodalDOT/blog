@@ -39,29 +39,16 @@
         --control-size: 4.4rem;
         --control-offset: max(calc(var(--control-size) / -2), calc(4px - 5vw));
 
-        cursor: pointer;
+        .main-posts__track > & {
+            position: absolute;
+            z-index: 2;
+            top: 50%;
+            transform: translateY(-50%);
 
-        position: absolute;
-        z-index: 2;
-        top: 50%;
-        transform: translateY(-50%);
-
-        display: grid;
-        place-items: center;
-
-        width: var(--control-size);
-        height: var(--control-size);
-        padding: 0;
-        border: 1px solid var(--divider-color);
-        border-radius: 50%;
-
-        color: var(--text-color);
-
-        background: var(--background-color);
-
-        &:disabled {
-            cursor: default;
-            color: var(--text-2-color);
+            width: var(--control-size);
+            height: var(--control-size);
+            padding: 0;
+            border: 1px solid var(--divider-color);
         }
 
         &:global(.swiper-button-lock) {

@@ -4,6 +4,7 @@ import { Children, type ReactNode } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { A11y, Navigation, Pagination } from "swiper/modules";
 import type { A11yOptions } from "swiper/types";
+import Button from "@/components/Button";
 import { Icon } from "@/components/Icon";
 import { BREAKPOINTS } from "@/config/breakpoints";
 
@@ -15,7 +16,7 @@ export default function PostsSwiper({
     a11y,
     children,
 }: {
-    a11y: A11yOptions;
+    a11y: A11yOptions & Required<Pick<A11yOptions, "prevSlideMessage" | "nextSlideMessage">>;
     children: ReactNode;
 }) {
     return (
@@ -47,20 +48,24 @@ export default function PostsSwiper({
                         <SwiperSlide className={styles["swiper-slide"]}>{card}</SwiperSlide>
                     ))}
                 </Swiper>
-                <button
+                <Button
+                    iconOnly
+                    variant="secondary"
                     type="button"
                     aria-label={a11y.prevSlideMessage}
                     className={`${styles["main-posts__control"]} ${styles["main-posts__previous"]}`}
                 >
                     <Icon name="arrow-left" />
-                </button>
-                <button
+                </Button>
+                <Button
+                    iconOnly
+                    variant="secondary"
                     type="button"
                     aria-label={a11y.nextSlideMessage}
                     className={`${styles["main-posts__control"]} ${styles["main-posts__next"]}`}
                 >
                     <Icon name="arrow-left" />
-                </button>
+                </Button>
             </div>
             <div className={styles["main-posts__slider-pagination"]} />
         </div>
