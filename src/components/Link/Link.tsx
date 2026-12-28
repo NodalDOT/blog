@@ -1,16 +1,14 @@
-"use client";
-import React from "react";
-import styles from "./Link.module.scss";
-import { classNames } from "@/shared/lib/classNames";
 import { Link as LocaleLink } from "@/shared/i18n/navigation";
+import { classNames } from "@/shared/lib/classNames";
+import styles from "./Link.module.scss";
+
 interface LinkProps {
     href: string;
     label: string;
     isActive?: boolean;
 }
 
-const Link: React.FC<LinkProps> = (props) => {
-    const { href, label, isActive } = props;
+export default function Link({ href, label, isActive }: LinkProps) {
     return (
         <LocaleLink
             href={href}
@@ -20,6 +18,4 @@ const Link: React.FC<LinkProps> = (props) => {
             {label}
         </LocaleLink>
     );
-};
-
-export const MemoizedLink = React.memo(Link);
+}

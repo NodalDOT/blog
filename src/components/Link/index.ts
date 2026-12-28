@@ -1,1 +1,1 @@
-export { MemoizedLink as default } from "./ui/Link";
+export { default } from "./Link";
