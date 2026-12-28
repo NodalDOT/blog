@@ -1,1 +1,1 @@
-export { ScrollButton as default } from "./ui/ScrollButton";
+export { default } from "./ScrollButton";

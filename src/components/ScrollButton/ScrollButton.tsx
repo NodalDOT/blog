@@ -9,7 +9,7 @@ type ScrollButtonProps = Exclude<ButtonProps, { href: unknown }> & {
     fallback?: "top" | "bottom";
 };
 
-export function ScrollButton({
+export default function ScrollButton({
     target,
     offset = 0,
     behavior = "smooth",
