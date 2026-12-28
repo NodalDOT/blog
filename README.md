@@ -78,7 +78,8 @@ src/
   sections/  page sections
   features/  interactive feature logic
   entities/  domain data and models
-  shared/    UI kit, styles, utilities, i18n
+  styles/    global styles
+  shared/    UI kit, utilities, i18n
 content/
   posts/     localized MDX posts
 public/

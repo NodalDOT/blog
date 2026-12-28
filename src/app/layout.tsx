@@ -2,7 +2,7 @@ import { Montserrat } from "next/font/google";
 import { getLocale } from "next-intl/server";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import "@/shared/styles/index.scss";
+import "@/styles/index.scss";
 import { BASE_SEO } from "./[locale]/seo";
 
 export const metadata: Metadata = {
