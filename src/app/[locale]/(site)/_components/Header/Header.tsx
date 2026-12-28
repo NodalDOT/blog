@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, type FC } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import styles from "./Header.module.scss";
 
-import { IconLink } from "./IconLink/IconLink";
+import { Icon } from "@/components/Icon";
 import { throttle } from "@/lib/throttle";
 import { GITHUB_URL } from "@/config/contacts";
 import { getNavigationsLinks } from "./navigation";
@@ -46,8 +46,6 @@ export const Header: FC = () => {
     );
 
     const navAriaLabel = useMemo(() => t("Nav.ariaLabel"), [t]);
-    const githubAria = useMemo(() => t("Social.githubAria"), [t]);
-    const rssAria = useMemo(() => t("Social.rssAria"), [t]);
 
     return (
         <header ref={headerRef} className={styles["header"]}>
@@ -58,24 +56,24 @@ export const Header: FC = () => {
             <MobileMenu links={links} ariaLabel={navAriaLabel} />
 
             <div className={styles["header__socials"]}>
-                <IconLink
+                <a
                     href={GITHUB_URL}
-                    ariaLabel={githubAria}
-                    iconLight="/assets/sprites/github-mark.svg"
-                    iconDark="/assets/sprites/github-mark-white.svg"
-                    width={48}
-                    height={48}
-                    size="lg"
-                />
-                <IconLink
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={t("Social.githubAria")}
+                    className={styles["header__social"]}
+                >
+                    <Icon name="github" size={48} />
+                </a>
+                <a
                     href={`/${locale}/rss.xml`}
-                    ariaLabel={rssAria}
-                    iconLight="/assets/sprites/rss.svg"
-                    iconDark="/assets/sprites/rss-white.svg"
-                    width={48}
-                    height={48}
-                    size="lg"
-                />
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={t("Social.rssAria")}
+                    className={styles["header__social"]}
+                >
+                    <Icon name="rss" size={48} />
+                </a>
             </div>
 
             <div className={styles["header__settings"]}>
