@@ -1,6 +1,4 @@
 import type { CSSProperties } from "react";
-import styles from "./Icon.module.scss";
-import { classNames } from "@/shared/lib/classNames";
 import { ICON_PATHS } from "./paths";
 
 export type IconName = keyof typeof ICON_PATHS;
@@ -32,7 +30,7 @@ export default function Icon({ name, size = 24, color, className, ariaLabel, sty
             strokeWidth={2}
             strokeLinecap="round"
             strokeLinejoin="round"
-            className={classNames(styles["icon"], className)}
+            className={className}
             style={mergedStyle}
             {...accessibleProps}
         >

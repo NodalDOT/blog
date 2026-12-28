@@ -103,6 +103,8 @@
 
         > svg {
             @include box(100%);
+
+            flex-shrink: 0;
         }
     }
 

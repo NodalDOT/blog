@@ -107,6 +107,10 @@
             padding: 0.8rem;
         }
 
+        > svg {
+            flex-shrink: 0;
+        }
+
         &:hover:not([aria-pressed="true"]) {
             color: var(--text-color);
             background-color: var(--hover-background-color);

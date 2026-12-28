@@ -37,9 +37,10 @@
             background-color: var(--hover-background-color);
         }
 
-        svg {
+        > svg {
             @include box(2.4rem);
 
+            flex-shrink: 0;
             color: var(--text-color);
         }
     }

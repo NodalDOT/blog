@@ -92,6 +92,10 @@
         > svg {
             @include box(100%);
         }
+
+        > svg {
+            flex-shrink: 0;
+        }
     }
 
     &:hover,
