@@ -1,0 +1,75 @@
+@use "@/styles/utils/index" as *;
+
+.tags {
+    @include font-size(control-medium);
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.6rem;
+    justify-content: inherit;
+
+    a {
+        position: relative;
+
+        padding: 0.5rem 0;
+
+        color: var(--text-2-color);
+        text-decoration: none;
+        white-space: nowrap;
+
+        transition: color 0.2s ease;
+
+        &::after {
+            content: "";
+
+            position: absolute;
+            inset: auto 0 0.2rem;
+            transform-origin: right;
+            transform: scaleX(0);
+
+            height: 1px;
+
+            background: currentcolor;
+
+            transition: transform 430ms $settle;
+        }
+
+        span {
+            display: inline-block;
+            opacity: 0.65;
+            transition:
+                transform 620ms $spring,
+                opacity 0.2s ease;
+        }
+
+        &[aria-current],
+        &:hover,
+        &:focus-visible {
+            color: var(--text-color);
+
+            &::after {
+                transform-origin: left;
+                transform: scaleX(1);
+            }
+        }
+
+        &:hover span,
+        &:focus-visible span {
+            transform: translate(-0.08em, -0.12em) rotate(-16deg) scale(1.12);
+            opacity: 1;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            &,
+            &::after,
+            span {
+                transition: none;
+            }
+
+            &:hover span,
+            &:focus-visible span {
+                transform: none;
+            }
+        }
+    }
+}

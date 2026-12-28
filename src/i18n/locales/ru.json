@@ -102,6 +102,11 @@
         "scrollToTop": "Наверх"
     },
     "PostsFeed": {
+        "all": "Все посты",
+        "related": "Похожие посты",
+        "tags": "Теги",
+        "tagDescription": "Посты по тегу «{tag}» в блоге NodalDOT.",
+
         "results": "{count, plural, =0 {Нет постов} one {# пост} few {# поста} many {# постов} other {# поста}}",
         "title": "Посты",
         "description": "Статьи о React, Next.js, TypeScript, архитектуре UI и современной фронтенд разработке.",

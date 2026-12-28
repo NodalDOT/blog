@@ -1,3 +1,4 @@
+import { tagKeys } from "../tags";
 import { readdir, readFile } from "node:fs/promises";
 import { parse } from "yaml";
 import { z } from "zod";
@@ -27,6 +28,7 @@ export async function getPostIds(locale: string): Promise<string[]> {
 
 const postMetadataSchema = z.object({
     slug: z.string().regex(/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/),
+    tags: z.array(z.enum(tagKeys)).default([]),
     title: z.string(),
     subtitle: z.string(),
     date: z.iso.date(),

@@ -205,7 +205,10 @@
         color: inherit;
         text-decoration: none;
 
-        transition-property: transform, background-color, color;
+        transition:
+            transform 540ms $spring,
+            background-color 250ms ease,
+            color 250ms ease;
 
         @include mobile {
             padding: 1.2rem 0.4rem;

@@ -1,5 +1,7 @@
+import type { Tag } from "./tags";
 export interface Post {
     id: string;
+    tags: Tag[];
     slug: string;
     title: string;
     subtitle: string;

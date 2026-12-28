@@ -33,14 +33,18 @@
 
         display: flex;
         color: inherit;
-        transition-property: transform, color;
+        transition:
+            transform 560ms $spring,
+            color 200ms ease;
 
         @include mobile {
             @include box(4rem);
         }
 
-        &:hover {
-            transform: translateY(-3px);
+        @media (prefers-reduced-motion: no-preference) {
+            &:is(:hover, :focus-visible) {
+                transform: translateY(-3px);
+            }
         }
 
         svg {

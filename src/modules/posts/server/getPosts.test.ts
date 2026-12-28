@@ -11,6 +11,7 @@ beforeEach(() => {
     jest.mocked(getPostIds).mockResolvedValue(["1", "2"]);
     jest.mocked(readPostMetadata).mockImplementation(async (locale, id) => ({
         id,
+        tags: [],
         slug: locale === "ru" ? `post-${id}` : id === "2" ? "new-post" : "older-post",
         title: "Post",
         subtitle: "Description",

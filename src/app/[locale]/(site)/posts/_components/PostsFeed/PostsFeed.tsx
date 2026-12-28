@@ -1,5 +1,7 @@
 "use client";
 
+import { TagLinks } from "@/modules/posts/TagLinks";
+import { labels, tagsOf, type Tag } from "@/modules/posts/tags";
 import { useState } from "react";
 
 import type { ViewMode } from "./types";
@@ -17,9 +19,11 @@ import { ViewModeSwitch } from "./ViewModeSwitch";
 
 interface PostsFeedProps {
     posts: Post[];
+    tag?: Tag;
+    tags?: Tag[];
 }
 
-export function PostsFeed({ posts }: PostsFeedProps) {
+export function PostsFeed({ posts, tag, tags = tagsOf(posts) }: PostsFeedProps) {
     const t = useTranslations("PostsFeed");
     const { query, setQuery, visiblePosts } = usePostsFilter({
         posts,
@@ -30,8 +34,9 @@ export function PostsFeed({ posts }: PostsFeedProps) {
     return (
         <section className={classNames(styles["posts-feed"], "section")}>
             <div className={styles["posts-feed__intro"]}>
-                <h1 className={styles["posts-feed__title"]}>{t("title")}</h1>
-                <p className={styles["posts-feed__description"]}>{t("description")}</p>
+                <h1 className={styles["posts-feed__title"]}>{tag ? labels[tag] : t("title")}</h1>
+                {!tag && <p className={styles["posts-feed__description"]}>{t("description")}</p>}
+                <TagLinks tags={tags} active={tag} archive />
             </div>
 
             <div className={styles["posts-feed__toolbar"]}>

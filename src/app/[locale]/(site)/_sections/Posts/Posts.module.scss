@@ -54,6 +54,16 @@
             border: 1px solid var(--divider-color);
         }
 
+        @media (prefers-reduced-motion: no-preference) {
+            svg {
+                transition: translate 510ms $spring;
+            }
+
+            &:enabled:is(:hover, :focus-visible) svg {
+                translate: var(--arrow-shift) 0;
+            }
+        }
+
         &:global(.swiper-button-lock) {
             display: none;
         }
@@ -64,10 +74,14 @@
     }
 
     &__previous {
+        --arrow-shift: -4px;
+
         left: var(--control-offset);
     }
 
     &__next {
+        --arrow-shift: 4px;
+
         right: var(--control-offset);
 
         svg {

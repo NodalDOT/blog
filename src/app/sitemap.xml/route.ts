@@ -1,3 +1,4 @@
+import { tagsOf } from "@/modules/posts/tags";
 import { ROUTES } from "@/config/routes";
 import { SITE } from "@/config/site";
 import { routing } from "@/i18n/routing";
@@ -36,7 +37,7 @@ function getLatestPostDate(posts: Post[]) {
 function getStaticEntries(locale: SitemapEntry["locale"], posts: Post[]) {
     const latest = getLatestPostDate(posts);
 
-    return STATIC_PATHS.map((pagePath) => {
+    return [...STATIC_PATHS, ...tagsOf(posts).map(ROUTES.tag)].map((pagePath) => {
         // The listing pages change whenever a post does; /about has no such signal.
         const tracksPosts = pagePath !== ROUTES.about;
 

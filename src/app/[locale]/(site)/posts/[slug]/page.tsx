@@ -1,3 +1,4 @@
+import { relatedPosts } from "@/modules/posts/tags";
 import { ROUTES } from "@/config/routes";
 import type { Metadata } from "next";
 import type { Locale } from "@/i18n/types";
@@ -54,6 +55,10 @@ export default async function PostPage({ params }: PostPageProps) {
             <PostDetail
                 key={`${locale}/${slug}`}
                 post={post}
+                related={relatedPosts(await getPosts(locale), post)}
+                relatedLabel={(await getTranslations({ locale, namespace: "PostsFeed" }))(
+                    "related"
+                )}
                 content={<Content />}
                 backLabel={t("backToPosts")}
                 tocLabel={t("tocTitle")}
