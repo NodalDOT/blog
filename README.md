@@ -79,8 +79,9 @@ src/
   features/  interactive feature logic
   entities/  domain data and models
   lib/       shared functions and libraries
+  i18n/      internationalization
   styles/    global styles
-  shared/    UI kit, i18n
+  shared/    UI kit
 content/
   posts/     localized MDX posts
 public/

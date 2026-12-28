@@ -1,7 +1,7 @@
 "use client";
 
 import React, { type FC } from "react";
-import { usePathname } from "@/shared/i18n/navigation";
+import { usePathname } from "@/i18n/navigation";
 import styles from "./Navigation.module.scss";
 import Link from "@/components/Link";
 import { classNames } from "@/lib/classNames";

@@ -1,6 +1,6 @@
 import { BASE_SEO } from "@/app/[locale]/seo";
 import { getPosts } from "@/entities/post";
-import { routing } from "@/shared/i18n/routing";
+import { routing } from "@/i18n/routing";
 
 function isSupportedLocale(locale: string): locale is (typeof routing.locales)[number] {
     return routing.locales.includes(locale as (typeof routing.locales)[number]);

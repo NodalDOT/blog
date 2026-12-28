@@ -1,4 +1,4 @@
-import type { Locale } from "@/shared/i18n/types";
+import type { Locale } from "@/i18n/types";
 import { NextResponse } from "next/server";
 
 interface ManifestIcon {

@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { cache } from "react";
 import type { MDXContent } from "mdx/types";
-import { LOCALES } from "@/shared/i18n/types";
+import { LOCALES } from "@/i18n/types";
 import type { Post, PostMetadata } from "../model/types";
 
 interface PostModule {

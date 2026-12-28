@@ -1,7 +1,7 @@
 import { getPosts } from "@/entities/post/api/getPosts";
 import PostsFeed from "@/widgets/PostsFeed";
 import type { Metadata } from "next";
-import type { Locale } from "@/shared/i18n/types";
+import type { Locale } from "@/i18n/types";
 import type { FC } from "react";
 import { getTranslations } from "next-intl/server";
 import { createPageMetadata } from "@/app/[locale]/metadata";

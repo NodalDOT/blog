@@ -1,4 +1,4 @@
-import { routing } from "@/shared/i18n/routing";
+import { routing } from "@/i18n/routing";
 import { BASE_SEO } from "@/app/[locale]/seo";
 import { getPosts, type Post } from "@/entities/post";
 

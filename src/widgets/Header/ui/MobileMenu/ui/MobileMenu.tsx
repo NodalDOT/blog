@@ -3,7 +3,7 @@
 import { Icon } from "@/components/Icon";
 import type { FC } from "react";
 import styles from "./MobileMenu.module.scss";
-import { Link, usePathname } from "@/shared/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import Modal from "@/components/Modal";
 import { useModal } from "@/hooks/useModal";
 import { classNames } from "@/lib/classNames";

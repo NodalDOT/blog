@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import type { Locale } from "@/shared/i18n/types";
+import type { Locale } from "@/i18n/types";
 import { notFound } from "next/navigation";
 import { getPost } from "@/entities/post/api/getPost";
 import PostDetail from "@/sections/post/PostDetail";

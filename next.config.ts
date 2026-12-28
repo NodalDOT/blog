@@ -19,7 +19,7 @@ const nextConfig: NextConfig = {
     },
 };
 
-const withNextIntl = createNextIntlPlugin("./src/shared/i18n/request.ts");
+const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 const withMDX = createMDX({
     options: {
         remarkPlugins: ["remark-frontmatter", "remark-gfm"],

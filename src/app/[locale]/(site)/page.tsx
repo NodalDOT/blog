@@ -1,12 +1,12 @@
 import { createPageMetadata } from "@/app/[locale]/metadata";
 import type { Metadata } from "next";
-import type { Locale } from "@/shared/i18n/types";
+import type { Locale } from "@/i18n/types";
 import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { getPosts } from "@/entities/post/api/getPosts";
 import type { FC } from "react";
 import { notFound } from "next/navigation";
-import { routing } from "@/shared/i18n/routing";
+import { routing } from "@/i18n/routing";
 import MainHero from "@/sections/main/MainHero";
 import MainPosts from "@/sections/main/MainPosts";
 import { BASE_SEO, resolveAbsoluteAssetUrl } from "@/app/[locale]/seo";

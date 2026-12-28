@@ -1,4 +1,4 @@
-import { Link as LocaleLink } from "@/shared/i18n/navigation";
+import { Link as LocaleLink } from "@/i18n/navigation";
 import { classNames } from "@/lib/classNames";
 import styles from "./Link.module.scss";
 

@@ -5,7 +5,7 @@ import styles from "./NotFound.module.scss";
 import Button from "@/components/Button";
 import { classNames } from "@/lib/classNames";
 import { useLocale, useTranslations } from "next-intl";
-import { useRouter } from "@/shared/i18n/navigation";
+import { useRouter } from "@/i18n/navigation";
 
 export const NotFound = () => {
     const t = useTranslations("NotFound");

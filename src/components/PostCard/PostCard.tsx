@@ -2,7 +2,7 @@ import type { Post } from "@/entities/post";
 import { PostVideo } from "./PostVideo";
 import Image from "next/image";
 import styles from "./PostCard.module.scss";
-import { Link } from "@/shared/i18n/navigation";
+import { Link } from "@/i18n/navigation";
 
 export interface PostCardProps {
     post: Post;

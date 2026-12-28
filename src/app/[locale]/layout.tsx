@@ -1,6 +1,6 @@
 import { NextIntlClientProvider, hasLocale, type Locale } from "next-intl";
 import { notFound } from "next/navigation";
-import { routing } from "@/shared/i18n/routing";
+import { routing } from "@/i18n/routing";
 import type { ReactNode } from "react";
 import type { Viewport } from "next";
 import LocaleHtmlLang from "./LocaleHtmlLang";
