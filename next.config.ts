@@ -9,6 +9,7 @@ const withBundleAnalyzer = bundleAnalyzer({
 
 const nextConfig: NextConfig = {
     reactStrictMode: true,
+    experimental: { globalNotFound: true },
     async headers() {
         return [
             {

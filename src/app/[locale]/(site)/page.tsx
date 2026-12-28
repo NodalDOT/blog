@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: HomePageProps): Promise<Metad
 
     if (!hasLocale(routing.locales, locale)) notFound();
 
-    const t = await getTranslations("Metadata");
+    const t = await getTranslations({ locale, namespace: "Metadata" });
     return createPageMetadata({
         title: t("title"),
         description: t("description"),

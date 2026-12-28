@@ -8,6 +8,10 @@ import { PostDetail } from "./_components/PostDetail/PostDetail";
 import { createPageMetadata } from "@/app/[locale]/metadata";
 import { getTranslations } from "next-intl/server";
 
+import { getPostSlugs } from "@/modules/posts/server/postFiles";
+export async function generateStaticParams({ params }: { params: { locale: string } }) {
+    return (await getPostSlugs(params.locale)).map((slug) => ({ slug }));
+}
 export async function generateMetadata({ params }: PostPageProps): Promise<Metadata> {
     const { locale, slug } = await params;
 

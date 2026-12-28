@@ -5,8 +5,12 @@ import enMessages from "@/i18n/locales/en.json";
 
 export default function NotFoundRouter() {
     return (
-        <NextIntlClientProvider locale="en" messages={enMessages}>
-            <NotFound />
-        </NextIntlClientProvider>
+        <html lang="en">
+            <body>
+                <NextIntlClientProvider locale="en" messages={{ NotFound: enMessages.NotFound }}>
+                    <NotFound />
+                </NextIntlClientProvider>
+            </body>
+        </html>
     );
 }

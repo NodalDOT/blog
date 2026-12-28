@@ -18,7 +18,7 @@ export default async function PostsPage({ params }: PostsPageProps) {
 
 export async function generateMetadata({ params }: PostsPageProps): Promise<Metadata> {
     const { locale } = await params;
-    const t = await getTranslations("Metadata.Posts");
+    const t = await getTranslations({ locale, namespace: "Metadata.Posts" });
     return createPageMetadata({
         title: t("title"),
         description: t("description"),
