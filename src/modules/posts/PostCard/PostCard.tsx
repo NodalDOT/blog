@@ -1,3 +1,4 @@
+import { Icon } from "@/components/Icon";
 import { ROUTES } from "@/config/routes";
 import type { Post } from "@/modules/posts/types";
 import { PostCardVideo } from "./PostCardVideo";
@@ -10,16 +11,15 @@ export interface PostCardProps {
     showVideo?: boolean;
 }
 
-export function PostCard({ post, showVideo = false }: PostCardProps) {
+export function PostCard({ post, showVideo }: PostCardProps) {
     const { id, title, subtitle, image, videoUrl } = post;
     const imageSrc = image.thumbnailSrc?.trim() || image.src;
 
     return (
         <article data-id={id} className={styles["post-card"]}>
             <Link href={ROUTES.post(id)} className={styles["post-card__link"]}>
-                <h3 className={styles["post-card__title"]}>
-                    <span className={styles["post-card__title-text"]}>{title}</span>
-                </h3>
+                <h3 className={styles["post-card__title"]}>{title}</h3>
+                <Icon name="arrow-up-right" className={styles["post-card__arrow"]} />
             </Link>
 
             {subtitle && <p className={styles["post-card__subtitle"]}>{subtitle}</p>}
@@ -36,7 +36,9 @@ export function PostCard({ post, showVideo = false }: PostCardProps) {
                     />
                 )}
 
-                {showVideo && videoUrl?.trim() && <PostCardVideo src={videoUrl} />}
+                {showVideo !== undefined && videoUrl?.trim() && (
+                    <PostCardVideo src={videoUrl} active={showVideo} />
+                )}
             </div>
         </article>
     );
