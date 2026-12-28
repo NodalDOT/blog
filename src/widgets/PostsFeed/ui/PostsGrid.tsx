@@ -1,7 +1,8 @@
 "use client";
 
 import { memo, type FC } from "react";
-import { PostCard, type ViewMode } from "@/components/PostCard";
+import { PostCard } from "@/components/PostCard";
+import type { ViewMode } from "../model/types";
 import type { Post } from "@/entities/post";
 import { classNames } from "@/shared/lib/classNames";
 import styles from "./PostsFeed.module.scss";
@@ -18,15 +19,7 @@ const PostsGridComponent: FC<PostsGridProps> = ({ posts, viewMode }) => {
             data-view-mode={viewMode}
         >
             {posts.map((post) => (
-                <PostCard
-                    key={post.id}
-                    id={post.id}
-                    title={post.title}
-                    subtitle={post.subtitle}
-                    image={post.image}
-                    videoUrl={post.videoUrl}
-                    viewMode={viewMode}
-                />
+                <PostCard key={post.id} post={post} showVideo={viewMode === "video"} />
             ))}
         </div>
     );

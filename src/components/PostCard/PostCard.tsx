@@ -1,0 +1,42 @@
+import type { Post } from "@/entities/post";
+import { PostVideo } from "./PostVideo";
+import Image from "next/image";
+import styles from "./PostCard.module.scss";
+import { Link } from "@/shared/i18n/navigation";
+
+export interface PostCardProps {
+    post: Post;
+    showVideo?: boolean;
+}
+
+export function PostCard({ post, showVideo = false }: PostCardProps) {
+    const { id, title, subtitle, image, videoUrl } = post;
+    const imageSrc = image.thumbnailSrc?.trim() || image.src;
+
+    return (
+        <article data-id={id} className={styles["post-card"]}>
+            <Link href={`/posts/${id}`} className={styles["post-card__link"]}>
+                <h3 className={styles["post-card__title"]}>
+                    <span className={styles["post-card__title-text"]}>{title}</span>
+                </h3>
+            </Link>
+
+            {subtitle && <p className={styles["post-card__subtitle"]}>{subtitle}</p>}
+
+            <div className={styles["post-card__media"]}>
+                {imageSrc.trim() && (
+                    <Image
+                        src={imageSrc}
+                        alt={image.alt}
+                        width={1200}
+                        height={675}
+                        sizes="(max-width: 767px) 90vw, (max-width: 1023px) 45vw, 30vw"
+                        className={styles["post-card__image"]}
+                    />
+                )}
+
+                {showVideo && videoUrl?.trim() && <PostVideo src={videoUrl} />}
+            </div>
+        </article>
+    );
+}

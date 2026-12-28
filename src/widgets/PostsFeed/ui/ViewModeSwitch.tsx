@@ -2,7 +2,7 @@
 
 import { memo, type FC } from "react";
 import { useTranslations } from "next-intl";
-import type { ViewMode } from "@/components/PostCard";
+import type { ViewMode } from "../model/types";
 import { Icon, type IconName } from "@/components/Icon";
 import styles from "./PostsFeed.module.scss";
 
