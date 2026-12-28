@@ -1,5 +1,4 @@
 import styles from "./MainHero.module.scss";
-import Button from "@/components/Button";
 import { classNames } from "@/shared/lib/classNames";
 import { getTranslations } from "next-intl/server";
 import ScrollButton from "@/components/ScrollButton";
@@ -19,13 +18,12 @@ export const MainHero = async ({ locale }: { locale?: string }) => {
                     <h1 className={styles["main-hero__title"]}>{t("profession")}</h1>
                 </div>
                 <p>{t("description")}</p>
-                <ScrollButton target="#main-posts">
-                    <Button
-                        rightIcon={<Icon name="arrow-down" />}
-                        className={styles["main-hero__button"]}
-                    >
-                        {t("button")}
-                    </Button>
+                <ScrollButton
+                    target="#main-posts"
+                    rightIcon={<Icon name="arrow-down" />}
+                    className={styles["main-hero__button"]}
+                >
+                    {t("button")}
                 </ScrollButton>
             </div>
             <div className={styles["main-hero__eye"]} aria-hidden="true">

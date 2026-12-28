@@ -1,28 +1,22 @@
 "use client";
 
-import {
-    type FC,
-    type MouseEventHandler,
-    type ReactElement,
-    cloneElement,
-    isValidElement,
-} from "react";
+import Button, { type ButtonProps } from "@/components/Button";
 
-type ScrollTrigger = {
-    onClick?: MouseEventHandler<HTMLButtonElement | HTMLAnchorElement>;
-};
-
-type ScrollButtonProps = {
-    children: ReactElement<ScrollTrigger>;
+type ScrollButtonProps = Exclude<ButtonProps, { href: unknown }> & {
     target?: string;
     offset?: number;
     behavior?: ScrollBehavior;
     fallback?: "top" | "bottom";
 };
 
-export const ScrollButton: FC<ScrollButtonProps> = (props) => {
-    const { children, target, offset = 0, behavior = "smooth", fallback = "top" } = props;
-
+export function ScrollButton({
+    target,
+    offset = 0,
+    behavior = "smooth",
+    fallback = "top",
+    onClick,
+    ...buttonProps
+}: ScrollButtonProps) {
     const scroll = () => {
         const scrollBehavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
             ? "instant"
@@ -47,16 +41,13 @@ export const ScrollButton: FC<ScrollButtonProps> = (props) => {
         });
     };
 
-    const child = Array.isArray(children) ? children.find((c) => isValidElement(c)) : children;
-
-    if (!isValidElement<ScrollTrigger>(child)) {
-        return <>{children}</>;
-    }
-
-    return cloneElement(child, {
-        onClick: (event) => {
-            child.props.onClick?.(event);
-            scroll();
-        },
-    });
-};
+    return (
+        <Button
+            {...buttonProps}
+            onClick={(event: React.MouseEvent<HTMLButtonElement>) => {
+                onClick?.(event);
+                scroll();
+            }}
+        />
+    );
+}
