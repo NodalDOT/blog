@@ -1,12 +1,12 @@
 {
     "HomePage": {
-        "MainHero": {
+        "Hero": {
             "greeting": "Hello. I'm NodalDOT.",
             "profession": "Frontend Developer",
             "description": "I turn ideas into neat and logical code. I love well-thought-out interfaces, semantics, and aesthetics in everything I do.",
             "button": "See my work"
         },
-        "MainPosts": {
+        "Posts": {
             "title": "Posts",
             "carouselLabel": "Recent posts",
             "slideLabel": "Post {index} of {slidesLength}",

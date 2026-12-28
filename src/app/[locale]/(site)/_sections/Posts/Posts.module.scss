@@ -18,24 +18,6 @@
         text-align: center;
     }
 
-    &__content {
-        display: flex;
-        flex-direction: column;
-        gap: 2.4rem;
-
-        @include tablet {
-            gap: 1.6rem;
-        }
-
-        @include mobile {
-            gap: 1.2rem;
-        }
-    }
-
-    &__content--hidden {
-        display: none;
-    }
-
     &__slider {
         overflow: visible !important;
         display: flex !important;
@@ -50,6 +32,33 @@
 
         .swiper-slide {
             height: auto;
+        }
+    }
+
+    &__slider:not(:global(.swiper-initialized)) {
+        :global(.swiper-wrapper) {
+            overflow-x: auto;
+            gap: 2.4rem;
+
+            @include tablet {
+                gap: 1.6rem;
+            }
+
+            @include mobile {
+                gap: 1.2rem;
+            }
+        }
+
+        .swiper-slide {
+            width: calc((100% - 4.8rem) / 3);
+
+            @include tablet {
+                width: calc((100% - 1.6rem) / 2);
+            }
+
+            @include mobile {
+                width: 100%;
+            }
         }
     }
 

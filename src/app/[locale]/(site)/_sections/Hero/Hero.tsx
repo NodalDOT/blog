@@ -1,34 +1,31 @@
-import styles from "./MainHero.module.scss";
-import { classNames } from "@/lib/classNames";
+import styles from "./Hero.module.scss";
 import { getTranslations } from "next-intl/server";
-import ScrollButton from "@/components/ScrollButton";
+import Button from "@/components/Button";
 import { Icon } from "@/components/Icon";
-import Eye from "./Eye";
-export const MainHero = async ({ locale }: { locale?: string }) => {
-    const namespace = "HomePage.MainHero";
-    const t = locale
-        ? await getTranslations({ locale, namespace })
-        : await getTranslations(namespace);
+import Mascot from "./Mascot/Mascot";
+
+export async function Hero() {
+    const t = await getTranslations("HomePage.Hero");
 
     return (
-        <section className={classNames(styles["main-hero"], "section")}>
+        <section className={`${styles["main-hero"]} section`}>
             <div className={styles["main-hero__content"]}>
                 <div className={styles["main-hero__headline"]}>
                     <p className={styles["main-hero__greeting"]}>{t("greeting")}</p>
                     <h1 className={styles["main-hero__title"]}>{t("profession")}</h1>
                 </div>
                 <p>{t("description")}</p>
-                <ScrollButton
-                    target="#main-posts"
+                <Button
+                    href="#main-posts"
                     rightIcon={<Icon name="arrow-down" />}
                     className={styles["main-hero__button"]}
                 >
                     {t("button")}
-                </ScrollButton>
+                </Button>
             </div>
             <div className={styles["main-hero__eye"]} aria-hidden="true">
-                <Eye />
+                <Mascot />
             </div>
         </section>
     );
-};
+}

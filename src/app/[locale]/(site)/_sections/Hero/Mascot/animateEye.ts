@@ -4,7 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { initGsap } from "@/lib/gsap/init";
 import { createPupilMotion } from "@/lib/pupilMotion";
 
-import styles from "./Eye.module.scss";
+import styles from "./Mascot.module.scss";
 
 const LINK_SELECTOR = "a[href], button";
 const FULL_LOOK_DISTANCE = 600;

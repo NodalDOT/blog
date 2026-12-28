@@ -1,12 +1,12 @@
 {
     "HomePage": {
-        "MainHero": {
+        "Hero": {
             "greeting": "Привет. Я NodalDOT.",
             "profession": "Фронтенд разработчик",
             "description": "Превращаю идеи в аккуратный и логичный код. Люблю продуманные интерфейсы, семантику и эстетику во всём, что делаю.",
             "button": "Посмотреть мои работы"
         },
-        "MainPosts": {
+        "Posts": {
             "title": "Посты",
             "carouselLabel": "Последние посты",
             "slideLabel": "Пост {index} из {slidesLength}",
