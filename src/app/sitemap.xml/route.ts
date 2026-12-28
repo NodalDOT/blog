@@ -1,7 +1,8 @@
 import { ROUTES } from "@/config/routes";
 import { SITE } from "@/config/site";
 import { routing } from "@/i18n/routing";
-import { getPosts, type Post } from "@/entities/post";
+import { getPosts } from "@/modules/posts/server/getPosts";
+import type { Post } from "@/modules/posts/types";
 
 const STATIC_PATHS = ["", ROUTES.about, ROUTES.posts];
 

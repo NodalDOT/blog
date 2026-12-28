@@ -1,7 +1,7 @@
 import { ROUTES } from "@/config/routes";
 import { SEO } from "@/config/seo";
 import { SITE } from "@/config/site";
-import { getPosts } from "@/entities/post";
+import { getPosts } from "@/modules/posts/server/getPosts";
 import { routing } from "@/i18n/routing";
 
 function isSupportedLocale(locale: string): locale is (typeof routing.locales)[number] {

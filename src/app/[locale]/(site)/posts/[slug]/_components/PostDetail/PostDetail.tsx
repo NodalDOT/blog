@@ -1,0 +1,58 @@
+import type { Post } from "@/modules/posts/types";
+
+import styles from "./PostDetail.module.scss";
+import contentStyles from "./PostContent.module.scss";
+import { classNames } from "@/lib/classNames";
+import { PostBackLink } from "./PostBackLink";
+import { PostDetailMedia } from "../PostDetailMedia/PostDetailMedia";
+import { PostToc } from "../PostToc/PostToc";
+
+interface PostDetailProps {
+    post: Post;
+    content: React.ReactElement;
+    backLabel: string;
+    tocLabel: string;
+    publishedLabel: string;
+    publishedDate: string;
+}
+
+export const PostDetail: React.FC<PostDetailProps> = ({
+    post,
+    content,
+    backLabel,
+    tocLabel,
+    publishedLabel,
+    publishedDate,
+}) => {
+    return (
+        <article className={classNames(styles["post-detail"], "section")}>
+            <header className={styles["post-detail__hero"]}>
+                <div className={styles["post-detail__hero-meta"]}>
+                    <PostBackLink label={backLabel} />
+
+                    <p className={styles["post-detail__published"]}>
+                        <span>{publishedLabel}</span>
+                        <time dateTime={post.date}>{publishedDate}</time>
+                    </p>
+                </div>
+
+                <div className={styles["post-detail__hero-content"]}>
+                    <h1 className={styles["post-detail__title"]}>{post.title}</h1>
+
+                    {post.subtitle && (
+                        <p className={styles["post-detail__subtitle"]}>{post.subtitle}</p>
+                    )}
+                </div>
+                <PostDetailMedia post={post} />
+            </header>
+
+            <div className={styles["post-detail__content-layout"]}>
+                <PostToc label={tocLabel} />
+
+                <div className={contentStyles["post-content"]} data-post-content>
+                    {content}
+                </div>
+            </div>
+        </article>
+    );
+};

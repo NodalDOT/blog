@@ -1,6 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { PostCard } from "@/components/PostCard";
-import { getPosts } from "@/entities/post";
+import { PostCard } from "@/modules/posts/PostCard/PostCard";
+import { getPosts } from "@/modules/posts/server/getPosts";
 import PostsSwiper from "./PostsSwiper";
 import styles from "./Posts.module.scss";
 
