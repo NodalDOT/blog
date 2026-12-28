@@ -1,3 +1,4 @@
+import { ROUTES } from "@/config/routes";
 import type { Post } from "@/entities/post";
 import { PostVideo } from "./PostVideo";
 import Image from "next/image";
@@ -15,7 +16,7 @@ export function PostCard({ post, showVideo = false }: PostCardProps) {
 
     return (
         <article data-id={id} className={styles["post-card"]}>
-            <Link href={`/posts/${id}`} className={styles["post-card__link"]}>
+            <Link href={ROUTES.post(id)} className={styles["post-card__link"]}>
                 <h3 className={styles["post-card__title"]}>
                     <span className={styles["post-card__title-text"]}>{title}</span>
                 </h3>

@@ -79,6 +79,7 @@ src/
   features/  interactive feature logic
   entities/  domain data and models
   lib/       shared functions and libraries
+  config/    app configuration
   i18n/      internationalization
   styles/    global styles
   shared/    UI kit

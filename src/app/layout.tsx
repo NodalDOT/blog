@@ -1,14 +1,15 @@
+import { SEO } from "@/config/seo";
+import { SITE } from "@/config/site";
 import { Montserrat } from "next/font/google";
 import { getLocale } from "next-intl/server";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "@/styles/index.scss";
-import { BASE_SEO } from "./[locale]/seo";
 
 export const metadata: Metadata = {
     title: "NodalDOT",
-    description: BASE_SEO.en.siteName,
-    metadataBase: new URL(BASE_SEO.en.url),
+    description: SEO.en.siteName,
+    metadataBase: new URL(SITE.url),
 };
 
 const montserrat = Montserrat({

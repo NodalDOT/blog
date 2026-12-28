@@ -1,6 +1,8 @@
+import { SEO } from "@/config/seo";
+import { SITE } from "@/config/site";
+import { resolveAbsoluteAssetUrl } from "@/lib/resolveAbsoluteAssetUrl";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { BASE_SEO, resolveAbsoluteAssetUrl } from "./seo";
 import type { Locale } from "@/i18n/types";
 import { routing } from "@/i18n/routing";
 import { assertDefined } from "@/lib/assert";
@@ -26,16 +28,16 @@ export async function createPageMetadata({
     path,
     locale,
 }: PageSEOParams): Promise<Metadata> {
-    const base = BASE_SEO[locale];
+    const base = SEO[locale];
 
     if (!base) notFound();
 
     const ogTitle = openGraphTitle || title;
     const ogDescription = openGraphDescription || description;
-    const image = openGraphImage || base.defaultImage;
-    const ogImageUrl = resolveAbsoluteAssetUrl(base.url, image);
-    const localizedAlternates = Object.keys(BASE_SEO).reduce<Record<string, string>>((acc, l) => {
-        const lang = l as keyof typeof BASE_SEO;
+    const image = openGraphImage || SITE.defaultImage;
+    const ogImageUrl = resolveAbsoluteAssetUrl(SITE.url, image);
+    const localizedAlternates = Object.keys(SEO).reduce<Record<string, string>>((acc, l) => {
+        const lang = l as keyof typeof SEO;
         let localizedPath = path;
         const currentPrefix = `/${locale}`;
 
@@ -58,7 +60,7 @@ export async function createPageMetadata({
         title,
         manifest: `/api/manifest?locale=${locale}`,
         description,
-        metadataBase: new URL(base.url),
+        metadataBase: new URL(SITE.url),
         alternates: {
             canonical: path,
             languages: localizedAlternates,
@@ -75,7 +77,7 @@ export async function createPageMetadata({
         },
         openGraph: {
             type: openGraphType,
-            url: `${base.url}${path}`,
+            url: `${SITE.url}${path}`,
             siteName: base.siteName,
             locale: base.locale,
             title: ogTitle,

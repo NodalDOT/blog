@@ -1,3 +1,4 @@
+import { ROUTES } from "@/config/routes";
 import React, { type FC } from "react";
 import styles from "./InteractiveText.module.scss";
 import Button from "@/components/Button";
@@ -31,7 +32,7 @@ export const InteractiveText: FC = () => {
             </p>
 
             <div className={styles["interactive-text__actions"]}>
-                <Button href="/posts">{t("button")}</Button>
+                <Button href={ROUTES.posts}>{t("button")}</Button>
             </div>
         </div>
     );

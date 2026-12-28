@@ -1,3 +1,4 @@
+import { ROUTES } from "@/config/routes";
 import { getPosts } from "@/entities/post/api/getPosts";
 import PostsFeed from "@/widgets/PostsFeed";
 import type { Metadata } from "next";
@@ -28,7 +29,7 @@ export async function generateMetadata({
     return createPageMetadata({
         title: t("title"),
         description: t("description"),
-        path: `/${locale}/posts`,
+        path: `/${locale}${ROUTES.posts}`,
         locale,
     });
 }

@@ -6,7 +6,7 @@ import styles from "./Header.module.scss";
 
 import IconLink from "@/shared/ui/IconLink";
 import { throttle } from "@/lib/throttle";
-import { GITHUB_URL } from "@/shared/config/urls";
+import { GITHUB_URL } from "@/config/contacts";
 import { getNavigationsLinks } from "../model/navigation";
 import ThemeToggle from "./ThemeToggle";
 import LanguageSwitcher from "./LanguageSwitcher";

@@ -9,6 +9,7 @@ import "swiper/css";
 import "swiper/css/pagination";
 
 import styles from "./MainPosts.module.scss";
+import { BREAKPOINTS } from "@/config/breakpoints";
 import Skeleton from "@/shared/ui/Skeleton";
 import { classNames } from "@/lib/classNames";
 
@@ -56,11 +57,11 @@ export default function PostsSwiper({ children }: { children: ReactNode }) {
                             slidesPerView: 1,
                             spaceBetween: 12,
                         },
-                        768: {
+                        [BREAKPOINTS.mobile]: {
                             slidesPerView: 2,
                             spaceBetween: 16,
                         },
-                        1024: {
+                        [BREAKPOINTS.tablet]: {
                             slidesPerView: 3,
                             spaceBetween: 24,
                         },

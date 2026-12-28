@@ -1,6 +1,6 @@
 "use client";
 
-import { MEDIA } from "@/shared/config/breakpoints";
+import { MEDIA } from "@/config/breakpoints";
 import { createContext, use, useMemo, useSyncExternalStore, type ReactNode } from "react";
 
 type Device = "mobile" | "tablet" | "desktop";

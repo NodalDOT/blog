@@ -1,4 +1,6 @@
-import { BASE_SEO } from "@/app/[locale]/seo";
+import { ROUTES } from "@/config/routes";
+import { SEO } from "@/config/seo";
+import { SITE } from "@/config/site";
 import { getPosts } from "@/entities/post";
 import { routing } from "@/i18n/routing";
 
@@ -21,9 +23,9 @@ export async function GET(_request: Request, { params }: { params: Promise<{ loc
         return new Response("Not found", { status: 404 });
     }
 
-    const baseUrl = BASE_SEO[locale].url;
+    const baseUrl = SITE.url;
     const feedUrl = `${baseUrl}/${locale}/rss.xml`;
-    const siteUrl = `${baseUrl}/${locale}/posts`;
+    const siteUrl = `${baseUrl}/${locale}${ROUTES.posts}`;
     const posts = await getPosts(locale);
 
     const lastBuildDate = posts[0]?.date
@@ -32,7 +34,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ loc
 
     const items = posts
         .map((post) => {
-            const postUrl = `${baseUrl}/${locale}/posts/${post.id}`;
+            const postUrl = `${baseUrl}/${locale}${ROUTES.post(post.id)}`;
 
             return `<item>
       <title>${escapeXml(post.title)}</title>
@@ -47,9 +49,9 @@ export async function GET(_request: Request, { params }: { params: Promise<{ loc
     const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>${escapeXml(BASE_SEO[locale].siteName)}</title>
+    <title>${escapeXml(SEO[locale].siteName)}</title>
     <link>${escapeXml(siteUrl)}</link>
-    <description>${escapeXml(BASE_SEO[locale].siteName)} posts feed</description>
+    <description>${escapeXml(SEO[locale].siteName)} posts feed</description>
     <language>${escapeXml(locale)}</language>
     <lastBuildDate>${lastBuildDate}</lastBuildDate>
     <atom:link href="${escapeXml(feedUrl)}" rel="self" type="application/rss+xml" />

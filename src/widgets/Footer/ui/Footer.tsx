@@ -2,7 +2,7 @@ import styles from "./Footer.module.scss";
 import ScrollButton from "@/components/ScrollButton";
 import Link from "@/components/Link";
 import { Icon } from "@/components/Icon";
-import { EMAIL } from "@/shared/config/urls";
+import { EMAIL } from "@/config/contacts";
 import { getTranslations } from "next-intl/server";
 
 export async function Footer() {

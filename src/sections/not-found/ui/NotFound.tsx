@@ -1,5 +1,6 @@
 "use client";
 
+import { ROUTES } from "@/config/routes";
 import { useState, useRef, useEffect, useMemo } from "react";
 import styles from "./NotFound.module.scss";
 import Button from "@/components/Button";
@@ -55,7 +56,7 @@ export const NotFound = () => {
 
             clearTimeout(navigationTimeoutRef.current);
             navigationTimeoutRef.current = null;
-            push("/", { locale });
+            push(ROUTES.home, { locale });
         };
 
         media.addEventListener("change", handleMotionChange);
@@ -69,7 +70,7 @@ export const NotFound = () => {
 
     const startHomeNavigation = () => {
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-            push("/", { locale });
+            push(ROUTES.home, { locale });
             return;
         }
 
@@ -81,7 +82,7 @@ export const NotFound = () => {
         navigationTimeoutRef.current = setTimeout(
             () => {
                 navigationTimeoutRef.current = null;
-                push("/", { locale });
+                push(ROUTES.home, { locale });
             },
             (maxDelay + 0.5) * 1000
         );

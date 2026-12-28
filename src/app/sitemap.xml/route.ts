@@ -1,9 +1,9 @@
+import { ROUTES } from "@/config/routes";
+import { SITE } from "@/config/site";
 import { routing } from "@/i18n/routing";
-import { BASE_SEO } from "@/app/[locale]/seo";
 import { getPosts, type Post } from "@/entities/post";
 
-const SITE_URL = BASE_SEO.en.url;
-const STATIC_PATHS = ["", "/about", "/posts"];
+const STATIC_PATHS = ["", ROUTES.about, ROUTES.posts];
 
 type SitemapEntry = {
     locale: (typeof routing.locales)[number];
@@ -36,7 +36,7 @@ function getStaticEntries(locale: SitemapEntry["locale"], posts: Post[]) {
 
     return STATIC_PATHS.map((pagePath) => {
         // The listing pages change whenever a post does; /about has no such signal.
-        const tracksPosts = pagePath !== "/about";
+        const tracksPosts = pagePath !== ROUTES.about;
 
         return {
             locale,
@@ -51,13 +51,13 @@ function getStaticEntries(locale: SitemapEntry["locale"], posts: Post[]) {
 function getPostEntries(locale: SitemapEntry["locale"], posts: Post[]): SitemapEntry[] {
     return posts.map((post) => ({
         locale,
-        path: `/posts/${post.id}`,
+        path: ROUTES.post(post.id),
         lastModified: formatLastModified(new Date(post.updated ?? post.date)),
     }));
 }
 
 function getEntryUrl({ locale, path }: SitemapEntry) {
-    return `${SITE_URL}/${locale}${path}`;
+    return `${SITE.url}/${locale}${path}`;
 }
 
 export async function GET() {

@@ -1,3 +1,6 @@
+import { ROUTES } from "@/config/routes";
+import { SITE } from "@/config/site";
+import { resolveAbsoluteAssetUrl } from "@/lib/resolveAbsoluteAssetUrl";
 import type { Metadata } from "next";
 import type { Locale } from "@/i18n/types";
 import { notFound } from "next/navigation";
@@ -5,8 +8,6 @@ import { getPost } from "@/entities/post/api/getPost";
 import PostDetail from "@/sections/post/PostDetail";
 import { createPageMetadata } from "@/app/[locale]/metadata";
 import { getTranslations } from "next-intl/server";
-import { BASE_SEO, resolveAbsoluteAssetUrl } from "@/app/[locale]/seo";
-import { assertDefined } from "@/lib/assert";
 
 export async function generateMetadata({
     params,
@@ -27,7 +28,7 @@ export async function generateMetadata({
         openGraphDescription: subtitle || title,
         openGraphImage: image.src,
         openGraphType: "article",
-        path: `/${locale}/posts/${slug}`,
+        path: `/${locale}${ROUTES.post(slug)}`,
         locale,
     });
 }
@@ -46,9 +47,8 @@ export default async function PostPage({ params }: PostPageProps) {
 
     const { Content, post } = article;
 
-    const baseSeo = assertDefined(BASE_SEO[locale], `SEO config for locale ${locale} is required`);
-    const postUrl = `${baseSeo.url}/${locale}/posts/${slug}`;
-    const imageUrl = resolveAbsoluteAssetUrl(baseSeo.url, post.image.src);
+    const postUrl = `${SITE.url}/${locale}${ROUTES.post(slug)}`;
+    const imageUrl = resolveAbsoluteAssetUrl(SITE.url, post.image.src);
     const jsonLd = {
         "@context": "https://schema.org",
         "@graph": [
@@ -65,12 +65,12 @@ export default async function PostPage({ params }: PostPageProps) {
                 author: {
                     "@type": "Person",
                     name: "NodalDOT",
-                    url: `${baseSeo.url}/${locale}`,
+                    url: `${SITE.url}/${locale}`,
                 },
                 publisher: {
                     "@type": "Person",
                     name: "NodalDOT",
-                    url: `${baseSeo.url}/${locale}`,
+                    url: `${SITE.url}/${locale}`,
                 },
             },
             {
@@ -80,13 +80,13 @@ export default async function PostPage({ params }: PostPageProps) {
                         "@type": "ListItem",
                         position: 1,
                         name: tNav("home"),
-                        item: `${baseSeo.url}/${locale}`,
+                        item: `${SITE.url}/${locale}`,
                     },
                     {
                         "@type": "ListItem",
                         position: 2,
                         name: tNav("posts"),
-                        item: `${baseSeo.url}/${locale}/posts`,
+                        item: `${SITE.url}/${locale}${ROUTES.posts}`,
                     },
                     {
                         "@type": "ListItem",

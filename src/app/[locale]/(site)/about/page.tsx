@@ -1,3 +1,5 @@
+import { ROUTES } from "@/config/routes";
+import { SITE } from "@/config/site";
 import AboutHero from "@/sections/about/AboutHero";
 import AboutPath from "@/sections/about/AboutPath";
 import AboutSkill from "@/sections/about/AboutSkill";
@@ -6,7 +8,6 @@ import type { FC } from "react";
 import { getTranslations } from "next-intl/server";
 import { createPageMetadata } from "@/app/[locale]/metadata";
 import type { Locale } from "@/i18n/types";
-import { BASE_SEO } from "@/app/[locale]/seo";
 import { SKILLS } from "@/sections/about/AboutSkill/utils/skills";
 
 interface AboutPageProps {
@@ -15,7 +16,7 @@ interface AboutPageProps {
 
 const AboutPage: FC<AboutPageProps> = async ({ params }) => {
     const { locale } = await params;
-    const profileUrl = `${BASE_SEO[locale].url}/${locale}`;
+    const profileUrl = `${SITE.url}/${locale}`;
     const jsonLd = {
         "@context": "https://schema.org",
         "@type": "ProfilePage",
@@ -55,7 +56,7 @@ export async function generateMetadata({
     return createPageMetadata({
         title: t("title"),
         description: t("description"),
-        path: `/${locale}/about`,
+        path: `/${locale}${ROUTES.about}`,
         locale,
     });
 }

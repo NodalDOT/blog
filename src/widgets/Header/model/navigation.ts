@@ -1,10 +1,12 @@
+import { ROUTES } from "@/config/routes";
+
 type NavItem = { href: string; labelKey: string };
 
 export function getNavigationsLinks(): NavItem[] {
     return [
-        { href: `/`, labelKey: "Nav.home" },
-        { href: `/about`, labelKey: "Nav.about" },
-        { href: `/posts`, labelKey: "Nav.posts" },
+        { href: ROUTES.home, labelKey: "Nav.home" },
+        { href: ROUTES.about, labelKey: "Nav.about" },
+        { href: ROUTES.posts, labelKey: "Nav.posts" },
     ];
 }
 

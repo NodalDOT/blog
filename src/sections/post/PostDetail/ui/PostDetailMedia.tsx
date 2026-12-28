@@ -1,3 +1,4 @@
+import { MEDIA } from "@/config/breakpoints";
 import Image from "next/image";
 import type { Post } from "@/entities/post";
 import { PostVideo } from "./PostVideo";
@@ -25,7 +26,7 @@ export const PostDetailMedia = ({ post }: { post: Post }) => {
                     height={800}
                     preload
                     fetchPriority="high"
-                    sizes="(max-width: 785px) 90vw, (max-width: 1599px) calc(90vw - 21rem), 123rem"
+                    sizes={`${MEDIA.mobile} 90vw, (max-width: 1599px) calc(90vw - 21rem), 123rem`}
                 />
 
                 {videoUrl && <PostVideo src={videoUrl} />}

@@ -1,3 +1,6 @@
+import { SEO } from "@/config/seo";
+import { SITE } from "@/config/site";
+import { resolveAbsoluteAssetUrl } from "@/lib/resolveAbsoluteAssetUrl";
 import { createPageMetadata } from "@/app/[locale]/metadata";
 import type { Metadata } from "next";
 import type { Locale } from "@/i18n/types";
@@ -9,7 +12,6 @@ import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import MainHero from "@/sections/main/MainHero";
 import MainPosts from "@/sections/main/MainPosts";
-import { BASE_SEO, resolveAbsoluteAssetUrl } from "@/app/[locale]/seo";
 
 interface MainPageProps {
     params: Promise<{ locale: Locale }>;
@@ -21,7 +23,7 @@ const MainPage: FC<MainPageProps> = async ({ params }) => {
     if (!hasLocale(routing.locales, locale)) notFound();
 
     const posts = await getPosts(locale);
-    const profileUrl = `${BASE_SEO[locale].url}/${locale}`;
+    const profileUrl = `${SITE.url}/${locale}`;
     const jsonLd = {
         "@context": "https://schema.org",
         "@graph": [
@@ -29,13 +31,13 @@ const MainPage: FC<MainPageProps> = async ({ params }) => {
                 "@type": "Person",
                 name: "NodalDOT",
                 url: profileUrl,
-                image: resolveAbsoluteAssetUrl(BASE_SEO[locale].url, BASE_SEO[locale].defaultImage),
+                image: resolveAbsoluteAssetUrl(SITE.url, SITE.defaultImage),
                 sameAs: ["https://github.com/NodalDOT"],
                 jobTitle: "Frontend Developer",
             },
             {
                 "@type": "WebSite",
-                name: BASE_SEO[locale].siteName,
+                name: SEO[locale].siteName,
                 url: profileUrl,
                 inLanguage: locale,
             },

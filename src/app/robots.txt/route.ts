@@ -1,10 +1,10 @@
-import { BASE_SEO } from "@/app/[locale]/seo";
+import { SITE } from "@/config/site";
 
 export function GET() {
     const robots = `User-agent: *
 Allow: /
 
-Sitemap: ${BASE_SEO.en.url}/sitemap.xml
+Sitemap: ${SITE.url}/sitemap.xml
 `;
 
     return new Response(robots, {
