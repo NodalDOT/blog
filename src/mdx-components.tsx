@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 import type { MDXComponents } from "mdx/types";
-import { HighlightedCode } from "@/shared/ui/HighlightedCode";
+import { HighlightedCode } from "@/mdx/HighlightedCode";
 
 const components: MDXComponents = {
     code: HighlightedCode,

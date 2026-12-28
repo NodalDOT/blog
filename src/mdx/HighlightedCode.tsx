@@ -1,6 +1,6 @@
 import type { ComponentProps, FC } from "react";
 import { classNames } from "@/lib/classNames";
-import { Prism } from "../lib/prism";
+import { Prism } from "./prism";
 import styles from "./HighlightedCode.module.scss";
 
 export const HighlightedCode: FC<ComponentProps<"code">> = ({ children, className, ...props }) => {
