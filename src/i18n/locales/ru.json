@@ -80,9 +80,6 @@
     "Modal": {
         "close": "Закрыть диалог"
     },
-    "Select": {
-        "placeholder": "Выбрать..."
-    },
     "PostCard": {
         "videoAria": "Видео-превью поста"
     },
