@@ -4,6 +4,12 @@ import { SITE } from "@/config/site";
 import { getPosts } from "@/modules/posts/server/getPosts";
 import { routing } from "@/i18n/routing";
 
+export const dynamic = "force-static";
+
+export function generateStaticParams() {
+    return routing.locales.map((locale) => ({ locale }));
+}
+
 function isSupportedLocale(locale: string): locale is (typeof routing.locales)[number] {
     return routing.locales.includes(locale as (typeof routing.locales)[number]);
 }
