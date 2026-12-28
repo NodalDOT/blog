@@ -1,10 +1,6 @@
-import { loadPost, getPostSlugs } from "./postFiles";
-import type { Post } from "../types";
-
+import { readPostMetadata, getPostSlugs } from "./postFiles";
 export async function getPosts(locale: string) {
-    const modules = await Promise.all(getPostSlugs(locale).map((slug) => loadPost(locale, slug)));
-
-    return modules
-        .map(({ post }): Post => post)
-        .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    const slugs = await getPostSlugs(locale);
+    const posts = await Promise.all(slugs.map((slug) => readPostMetadata(locale, slug)));
+    return posts.sort((a, b) => b.date.localeCompare(a.date));
 }
