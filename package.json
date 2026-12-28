@@ -72,7 +72,7 @@
             "stylelint --fix",
             "prettier --write"
         ],
-        "*.{js,jsx,json,md}": [
+        "*.{js,jsx,json,md,mdx}": [
             "prettier --write"
         ]
     }
